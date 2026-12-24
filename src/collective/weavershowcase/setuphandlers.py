@@ -9,4 +9,8 @@ class HiddenProfiles:
     """Hides profiles from the add-ons control panel."""
 
     def getNonInstallableProfiles(self):
-        return ["collective.weavershowcase:classic", "collective.weavershowcase:uninstall"]
+        return [
+            "collective.weavershowcase:bulma",
+            "collective.weavershowcase:classic",
+            "collective.weavershowcase:uninstall",
+        ]

@@ -23,6 +23,14 @@
       />
 
   <genericsetup:registerProfile
+      name="bulma"
+      title="Weaver Showcase (Bulma)"
+      description="Stock Plone with the CSS framework Bulma in place of Bootstrap"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/bulma"
+      />
+
+  <genericsetup:registerProfile
       name="uninstall"
       title="Weaver Showcase (uninstall)"
       description="Uninstalls collective.weavershowcase"
@@ -39,6 +47,7 @@
   <include package=".viewlets" />
   <include package=".woven" />
   <include package=".classic" />
+  <include package=".bulma" />
   <include package=".upgrades" />
 
 </configure>

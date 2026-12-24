@@ -1,4 +1,4 @@
-"""Create the sites Stock, Woven and Classic. Run with ``invoke demo``."""
+"""Create the sites Stock, Woven, Classic and Bulma. Run with ``invoke demo``."""
 
 import transaction
 from AccessControl.SecurityManagement import newSecurityManager
@@ -10,11 +10,14 @@ from zope.globalrequest import setRequest
 from collective.weavershowcase.demo import create_demo_content
 
 
-PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic"}
+PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic", "Bulma": "bulma"}
 
 app = makerequest(app)  # noqa: F821
 app.REQUEST["PARENTS"] = [app]
 setRequest(app.REQUEST)
+# A fresh checkout has no user, because git ignores the file inituser.
+if not app.acl_users.getUserById("admin"):
+    app.acl_users._doAddUser("admin", "admin", ["Manager"], [])
 newSecurityManager(None, app.acl_users.getUserById("admin").__of__(app.acl_users))
 for site_id, profile in PROFILES.items():
     if site_id in app.objectIds():

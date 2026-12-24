@@ -1,0 +1,124 @@
+# Bootstrap class = Bulma classes. Nothing after "=" drops the class.
+# A tag name in front limits a line to that element.
+
+# Buttons
+btn = button
+btn-primary = is-primary
+btn-secondary = is-light
+btn-success = is-success
+btn-danger = is-danger
+btn-warning = is-warning
+btn-info = is-info
+btn-light = is-light
+btn-dark = is-dark
+btn-link = is-ghost
+btn-outline-primary = is-primary is-outlined
+btn-outline-secondary = is-outlined
+btn-outline-danger = is-danger is-outlined
+btn-outline-light = is-light
+btn-sm = is-small
+btn-lg = is-large
+btn-group = buttons has-addons
+btn-close = delete
+
+# Forms
+form-label = label
+form-control = input
+textarea.form-control = textarea
+form-select =
+form-text = help
+form-check = field
+form-check-input =
+form-check-label = checkbox
+is-invalid = is-danger
+invalid-feedback = help is-danger
+input-group = field has-addons
+
+# Messages, badges and cards
+alert = notification
+alert-info = is-info is-light
+alert-success = is-success is-light
+alert-warning = is-warning is-light
+alert-danger = is-danger is-light
+alert-dismissible =
+alert-link = has-text-weight-bold
+badge = tag
+bg-success = has-background-success
+bg-light = has-background-light
+bg-secondary = has-background-grey-light
+rounded-pill = is-rounded
+card-header = card-header-title
+card-body = card-content
+card-title = title is-5
+card-footer = card-footer p-3
+
+# Lists and tables
+list-group = panel
+list-group-item = panel-block
+list-group-item-action =
+list-group-flush =
+table = table is-fullwidth
+table-striped = is-striped
+table-bordered = is-bordered
+table-hover = is-hoverable
+table-sm = is-narrow
+table-responsive = table-container
+
+# Navigation
+nav =
+nav-tabs =
+nav-item =
+nav-link =
+navbar-nav = navbar-start
+navbar-toggler = navbar-burger
+ol.breadcrumb =
+breadcrumb-item =
+active = is-active
+ul.pagination = pagination-list
+page-item =
+page-link = pagination-link
+dropdown-toggle =
+dropdown-header = menu-label
+
+# Text and layout
+documentFirstHeading = documentFirstHeading title is-2
+lead = subtitle
+small = is-size-7
+text-muted = has-text-grey
+text-center = has-text-centered
+text-end = has-text-right
+visually-hidden = is-sr-only
+sr-only = is-sr-only
+d-none = is-hidden
+d-block = is-block
+d-inline = is-inline
+d-flex = is-flex
+flex-column = is-flex-direction-column
+flex-wrap = is-flex-wrap-wrap
+flex-grow-1 = is-flex-grow-1
+flex-shrink-0 = is-flex-shrink-0
+justify-content-between = is-justify-content-space-between
+justify-content-center = is-justify-content-center
+justify-content-end = is-justify-content-end
+align-items-center = is-align-items-center
+align-items-start = is-align-items-flex-start
+align-self-start = is-align-self-flex-start
+float-end = is-pulled-right
+float-start = is-pulled-left
+me-1 = mr-1
+me-2 = mr-2
+me-3 = mr-3
+ms-1 = ml-1
+ms-2 = ml-2
+ms-3 = ml-3
+ms-auto = ml-auto
+row = columns is-multiline
+col = column
+col-md-3 = column is-3
+col-md-4 = column is-4
+col-md-6 = column is-6
+col-md-8 = column is-8
+col-md-9 = column is-9
+col-md-12 = column is-12
+img-fluid =
+spinner-border = loader

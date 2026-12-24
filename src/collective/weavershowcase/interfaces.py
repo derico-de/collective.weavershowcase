@@ -13,3 +13,15 @@ class ICollectiveWeavershowcaseLayer(IShowcaseLayer):
 
 class IClassicLayer(IShowcaseLayer):
     """Sites where viewlets and template overrides make the same changes."""
+
+
+class IBulmaLayer(IDefaultBrowserLayer):
+    """Sites with the stylesheet of Bulma in place of Barceloneta."""
+
+
+class IBulmaPatchesLayer(IBulmaLayer):
+    """Sites where patches give the stock templates the classes of Bulma."""
+
+
+class IBulmaTransformLayer(IBulmaLayer):
+    """Sites where the classes are renamed in the finished page."""

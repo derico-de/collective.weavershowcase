@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.weavershowcase\n"
-"POT-Creation-Date: 2026-12-24 21:16+0000\n"
+"POT-Creation-Date: 2026-12-24 21:53+0000\n"
 "PO-Revision-Date: 2026-12-24\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -204,6 +204,10 @@ msgstr ""
 msgid "Site name next to the logo"
 msgstr ""
 
+#: collective/weavershowcase/configure.zcml:31
+msgid "Stock Plone with the CSS framework Bulma in place of Bootstrap"
+msgstr ""
+
 #: collective/weavershowcase/cases.py:142
 msgid "Tab for the add-ons in every control panel"
 msgstr ""
@@ -235,7 +239,7 @@ msgstr ""
 msgid "This site shows what an add-on can change in stock Plone."
 msgstr ""
 
-#: collective/weavershowcase/configure.zcml:31
+#: collective/weavershowcase/configure.zcml:39
 msgid "Uninstalls collective.weavershowcase"
 msgstr ""
 
@@ -267,11 +271,15 @@ msgstr ""
 msgid "Weaver Showcase"
 msgstr ""
 
+#: collective/weavershowcase/configure.zcml:31
+msgid "Weaver Showcase (Bulma)"
+msgstr ""
+
 #: collective/weavershowcase/configure.zcml:23
 msgid "Weaver Showcase (classic twin)"
 msgstr ""
 
-#: collective/weavershowcase/configure.zcml:31
+#: collective/weavershowcase/configure.zcml:39
 msgid "Weaver Showcase (uninstall)"
 msgstr ""
 

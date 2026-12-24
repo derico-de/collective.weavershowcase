@@ -7,3 +7,5 @@
 - Compare both at `@@weaver-showcase` and in `docs/mechanisms.md`.
 - Add `invoke demo` and `invoke benchmark`.
 - Add a German translation.
+- Give the stock templates the classes of the CSS framework Bulma, with a class
+  map and patches, and compare that with a transform of the finished page.
