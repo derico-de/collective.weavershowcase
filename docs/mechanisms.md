@@ -1,10 +1,9 @@
 # What patches can replace
 
 Plone Blicca has several ways to change its pages. This document says which of
-them a patch of `plone.weaver` can
-replace, and where the classic way is the better one. The showcase makes every
-change both ways, and `tests/test_variants.py` checks that the pages are the
-same. The statements marked "tested" have a test in `tests/test_limits.py`.
+them a patch of `plone.weaver` can replace, and where the classic way is the
+better one. The showcase makes every change both ways, and
+`tests/test_variants.py` checks that the pages are the same. The statements marked "tested" have a test in `tests/test_limits.py`.
 
 ## In short
 
@@ -14,7 +13,7 @@ same. The statements marked "tested" have a test in `tests/test_limits.py`.
 | `plone:portletRenderer` with a changed template | Yes | Same reason, and the stock renderer keeps its cache |
 | New template for a stock viewlet | Yes | Same reason |
 | Copy of a template with `metal:use-macro`, to get a new slot | Yes | A patch adds the slot |
-| Viewlet that only adds markup | Either | A patch is shorter, but a site manager can not hide or move it |
+| Viewlet that only adds markup | Either | About the same number of lines. A site manager can hide or move a viewlet, but not a patch |
 | View that fills a slot of a stock macro | Either | A slot is already a clean interface. Derive a template where there is no slot |
 | Many small changes to a small template | Either | The patch gets longer than the copy |
 | Viewlet with logic, permissions or a content type | No | A patch has no class and no `for`, `view` or `permission` |
