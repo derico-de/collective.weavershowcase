@@ -39,6 +39,9 @@
     <xpath expr="//div[@id='portal-advanced-search']" position="attributes">
       <attribute name="class">ms-2 small</attribute>
     </xpath>
+    <xpath expr="//div[@id='portal-advanced-search']/a" position="attributes">
+      <attribute name="class">link-light text-nowrap</attribute>
+    </xpath>
   </template>
 
   <template id="weavershowcase.breadcrumbs" inherit="plone.app.layout:viewlets/path_bar.pt"

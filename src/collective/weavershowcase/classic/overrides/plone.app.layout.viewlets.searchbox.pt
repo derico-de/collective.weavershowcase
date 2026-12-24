@@ -46,7 +46,7 @@
     <div class="ms-2 small"
          id="portal-advanced-search"
     >
-      <a href="#"
+      <a class="link-light text-nowrap" href="#"
          tal:attributes="
            href string:${navigation_root_url}/@@search;
          "

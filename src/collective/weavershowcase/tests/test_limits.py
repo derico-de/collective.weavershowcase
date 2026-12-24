@@ -5,12 +5,16 @@ from pathlib import Path
 
 import pytest
 from plone.app.viewletmanager.interfaces import IViewletSettingsStorage
+from plone.weaver.interfaces import IPatch
 from plone.weaver.interfaces import WeaveError
 from plone.weaver.metaconfigure import resolve_template
 from plone.weaver.patch import Operation
+from plone.weaver.patch import read_weave_file
 from Products.PageTemplates.ZopePageTemplate import ZopePageTemplate
+from zope.component import getGlobalSiteManager
 from zope.component import getSiteManager
 from zope.component import getUtility
+from zope.dottedname.resolve import resolve
 from zope.i18n.simpletranslationdomain import SimpleTranslationDomain
 
 
@@ -72,6 +76,29 @@ def test_content_added_inside_a_translated_element_is_lost_in_the_translation(po
     domain = SimpleTranslationDomain("garden", {("en", "read_more"): "Keep reading"})
     getSiteManager().registerUtility(domain, name="garden")
     assert page() == "<a>Keep reading</a>"
+
+
+def test_a_patch_can_add_a_viewlet_manager_to_a_new_place(install, open_page, tmp_path):
+    file = tmp_path / "weave.xml"
+    file.write_text("""
+<templates>
+  <template id="my.place" inherit="Products.CMFPlone:main_template">
+    <xpath expr="//div[@id='portal-header']" position="inside">
+      <div id="my-place" tal:content="structure provider:plone.belowcontentbody" />
+    </xpath>
+  </template>
+</templates>
+""")
+    install("woven")
+    before = open_page("garden/basil").count('id="showcase-related"')
+    for patch in read_weave_file(str(file), resolve, resolve_template):
+        getGlobalSiteManager().registerUtility(patch, IPatch, name=patch.id)
+    try:
+        page = open_page("garden/basil")
+    finally:
+        getGlobalSiteManager().unregisterUtility(provided=IPatch, name="my.place")
+    assert page.count('id="showcase-related"') == before + 1
+    assert 'id="showcase-related"' in page.split('id="my-place"')[1].split("<main")[0]
 
 
 def test_site_managers_can_hide_a_viewlet_but_not_a_patch(portal, install, open_page):

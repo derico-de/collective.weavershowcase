@@ -1,58 +1,88 @@
 # Weaver Showcase
 
-Example add-on: stock Plone changed with plone.weaver patches, next to the same changes with viewlets and template overrides
+An example add-on for [Plone](https://plone.org) Blicca. It makes 26 changes to
+stock Plone with patches of `plone.weaver`, and the same changes a second time
+with viewlets, portlet renderers and template overrides. Blicca is the former
+Plone Classic UI.
 
-## Features
+Use it to see what a patch looks like, to decide between a patch and a classic
+mechanism, and to measure what patches cost. It is not meant for a real site.
 
-- Compatible with Plone 6.2+
+## What it shows
 
-## Installation
+- **Patches for many parts of Plone**: page frame, viewlets, listings, portlets,
+  control panels, forms, login, search and the 404 page. See
+  [`woven/`](src/collective/weavershowcase/woven).
+- **The classic twin** of each patch, in
+  [`classic/`](src/collective/weavershowcase/classic). Tests check that both
+  give the same pages.
+- **A comparison** on the site, at `@@weaver-showcase`: the mechanism, the number
+  of lines and the better choice for each change.
+- **An assessment** of what patches can replace, and what they can not:
+  [docs/mechanisms.md](docs/mechanisms.md).
+- **A benchmark** with up to 1026 patches:
+  [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
-Add `collective.weavershowcase` to your project's dependencies:
+## Requirements
 
-```python
-# In your pyproject.toml
-dependencies = [
-    "collective.weavershowcase",
-    # ...
-]
+- Plone 6.2 or later
+- Python 3.11 or later
+- `plone.weaver`, as a checkout next to this one
+
+## Try it
+
+```sh
+uv sync --extra test
+uv run invoke demo
+uv run invoke start
 ```
 
-Then activate the addon in your Plone site's control panel or via GenericSetup.
+`invoke demo` creates three sites with the same content:
+
+| Site | Changes |
+|---|---|
+| <http://localhost:8080/Stock> | none |
+| <http://localhost:8080/Woven> | with patches |
+| <http://localhost:8080/Classic> | with viewlets and template overrides |
+
+On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
+The classic twin is hidden there. Its profile is
+`collective.weavershowcase:classic`.
+
+## A patch
+
+This adds the content type to each search result:
+
+```xml
+<template id="weavershowcase.search" inherit="Products.CMFPlone:browser/templates/search.pt"
+          layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+  <xpath expr="//div[hasclass('result-title')]/a" position="after">
+    <span class="showcase-type badge bg-light text-dark" tal:content="item/Type" i18n:translate="">Page</span>
+  </xpath>
+</template>
+```
+
+The classic twin needs a copy of `search.pt` with 332 lines.
+
+Declare the `i18n`, `metal` and `tal` namespaces on `<templates>`, and write
+characters such as `—` in place of `&mdash;`. plone.weaver does not need this,
+but `i18ndude` skips the file otherwise and its texts are not translated.
 
 ## Development
 
-### Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/collective/collective.weavershowcase.git
-cd collective.weavershowcase
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate
-
-# Install in development mode
-pip install -e ".[test]"
+```sh
+uv run invoke test        # all tests
+uv run invoke lint        # ruff
+uv run invoke benchmark   # about three minutes, updates benchmarks/RESULTS.md
 ```
 
-### Running Tests
+The benchmark starts one process each for stock Plone, the classic twin and the
+patches. It measures the CPU time of whole requests.
 
-```bash
-pytest
-```
+## Author
 
-### Running Tests with Coverage
-
-```bash
-pytest --cov=collective.weavershowcase --cov-report=html
-```
+Maik Derstappen, [derico.de](https://derico.de), <md@derico.de>
 
 ## License
 
 GPL-2.0-or-later
-
-## Author
-
-Maik Derstappen <md@derico.de>

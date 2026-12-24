@@ -2,4 +2,8 @@
 
 ## 1.0.0a1 (unreleased)
 
-- Initial release.
+- Change stock Plone with 26 patches of plone.weaver, and the same way with
+  viewlets, portlet renderers and template overrides.
+- Compare both at `@@weaver-showcase` and in `docs/mechanisms.md`.
+- Add `invoke demo` and `invoke benchmark`.
+- Add a German translation.
