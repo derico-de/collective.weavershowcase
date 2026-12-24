@@ -19,4 +19,12 @@
       permission="zope2.View"
       />
 
+  <browser:viewlet
+      name="related"
+      for="*"
+      manager="plone.belowcontentbody"
+      class=".related.RelatedViewlet"
+      permission="zope2.View"
+      />
+
 </configure>
