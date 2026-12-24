@@ -1,4 +1,4 @@
-"""Create the sites Stock, Woven and Classic. Run with ``invoke demo``."""
+"""Create the sites Stock, Woven, Classic and Bulma. Run with ``invoke demo``."""
 
 import transaction
 from AccessControl.SecurityManagement import newSecurityManager
@@ -10,7 +10,7 @@ from zope.globalrequest import setRequest
 from collective.weavershowcase.demo import create_demo_content
 
 
-PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic"}
+PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic", "Bulma": "bulma"}
 
 app = makerequest(app)  # noqa: F821
 app.REQUEST["PARENTS"] = [app]

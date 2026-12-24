@@ -10,6 +10,7 @@ from zope.component import getUtilitiesFor
 from collective.weavershowcase.cases import CASES
 from collective.weavershowcase.cases import MARKUP_VIEWLET
 from collective.weavershowcase.cases import PATCH
+from collective.weavershowcase.interfaces import IBulmaPatchesLayer
 from collective.weavershowcase.interfaces import IClassicLayer
 from collective.weavershowcase.interfaces import ICollectiveWeavershowcaseLayer
 from collective.weavershowcase.views.showcase_helpers import ShowcaseHelpers
@@ -21,7 +22,11 @@ class TestCases:
         pass
 
     def test_every_patch_is_listed(self):
-        patches = {name for name, _patch in getUtilitiesFor(IPatch)}
+        patches = {
+            name
+            for name, _patch in getUtilitiesFor(IPatch)
+            if not name.startswith("weavershowcase.bulma.")
+        }
         assert {case.patch_id for case in CASES if case.patch_id} == patches
 
     @pytest.mark.parametrize("case", CASES, ids=lambda case: case.title)
@@ -51,20 +56,29 @@ class TestOverview:
 
 @pytest.mark.parametrize(
     ("variant", "layer"),
-    [("woven", ICollectiveWeavershowcaseLayer), ("classic", IClassicLayer), ("stock", None)],
+    [
+        ("woven", ICollectiveWeavershowcaseLayer),
+        ("classic", IClassicLayer),
+        ("bulma", IBulmaPatchesLayer),
+        ("stock", None),
+    ],
 )
 def test_profiles_leave_one_layer(install, variant, layer):
-    for profile in ("woven", "classic", "woven", variant):
+    for profile in ("woven", "classic", "bulma", "woven", "bulma", "classic", variant):
         install(profile)
-    ours = {ICollectiveWeavershowcaseLayer, IClassicLayer}
+    ours = {ICollectiveWeavershowcaseLayer, IClassicLayer, IBulmaPatchesLayer}
     assert ours & set(registered_layers()) == ({layer} if layer else set())
 
 
-def test_upgrade_removes_the_classic_layer(portal, install):
-    install("classic")
-    portal.portal_setup.setLastVersionForProfile("collective.weavershowcase:default", "1000")
+@pytest.mark.parametrize(
+    ("version", "variant", "layer"),
+    [("1000", "classic", IClassicLayer), ("1001", "bulma", IBulmaPatchesLayer)],
+)
+def test_upgrade_removes_the_layer(portal, install, version, variant, layer):
+    install(variant)
+    portal.portal_setup.setLastVersionForProfile("collective.weavershowcase:default", version)
     portal.portal_setup.upgradeProfile("collective.weavershowcase:default")
-    assert IClassicLayer not in registered_layers()
+    assert layer not in registered_layers()
     assert ICollectiveWeavershowcaseLayer in registered_layers()
 
 

@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.weavershowcase">
+
+  <genericsetup:upgradeSteps
+      source="1001"
+      destination="1002"
+      profile="collective.weavershowcase:default">
+
+    <genericsetup:upgradeStep
+        title="Remove the layer of the Bulma example"
+        description="A site shows one variant of the showcase at a time."
+        handler=".v1002.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

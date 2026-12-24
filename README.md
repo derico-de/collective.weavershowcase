@@ -20,6 +20,8 @@ mechanism, and to measure what patches cost. It is not meant for a real site.
   of lines and the better choice for each change.
 - **An assessment** of what patches can replace, and what they can not:
   [docs/mechanisms.md](docs/mechanisms.md).
+- **Another CSS framework.** Stock Plone with the classes of Bulma in place of
+  Bootstrap: [docs/css-frameworks.md](docs/css-frameworks.md).
 - **A benchmark** with up to 1026 patches:
   [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
@@ -37,17 +39,18 @@ uv run invoke demo
 uv run invoke start
 ```
 
-`invoke demo` creates three sites with the same content:
+`invoke demo` creates four sites with the same content:
 
 | Site | Changes |
 |---|---|
 | <http://localhost:8080/Stock> | none |
 | <http://localhost:8080/Woven> | with patches |
 | <http://localhost:8080/Classic> | with viewlets and template overrides |
+| <http://localhost:8080/Bulma> | with the CSS framework Bulma |
 
 On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
-The classic twin is hidden there. Its profile is
-`collective.weavershowcase:classic`.
+The other two variants are hidden there. Their profiles are
+`collective.weavershowcase:classic` and `collective.weavershowcase:bulma`.
 
 ## A patch
 
@@ -74,6 +77,7 @@ but `i18ndude` skips the file otherwise and its texts are not translated.
 uv run invoke test        # all tests
 uv run invoke lint        # ruff
 uv run invoke benchmark   # about three minutes, updates benchmarks/RESULTS.md
+uv run invoke benchmark-bulma   # about a minute, updates benchmarks/RESULTS-BULMA.md
 ```
 
 The benchmark starts one process each for stock Plone, the classic twin and the

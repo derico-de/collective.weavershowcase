@@ -31,7 +31,12 @@ def install(portal):
     """Return a function that makes the changes on the site, one way or the other."""
 
     def install(variant):
-        profiles = {"woven": "default", "classic": "classic", "stock": "uninstall"}
+        profiles = {
+            "woven": "default",
+            "classic": "classic",
+            "bulma": "bulma",
+            "stock": "uninstall",
+        }
         portal.portal_setup.runAllImportStepsFromProfile(
             f"profile-collective.weavershowcase:{profiles[variant]}"
         )

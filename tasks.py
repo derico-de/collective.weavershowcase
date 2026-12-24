@@ -114,7 +114,7 @@ print("Created site: SITE_ID")
 
 @task
 def demo(c, instance="instance"):
-    """Create the sites Stock, Woven and Classic with the same demo content."""
+    """Create the sites Stock, Woven, Classic and Bulma with the same demo content."""
     c.run(
         f"uv run --no-sync zconsole run var/{instance}/etc/zope.conf scripts/create_demo_sites.py"
     )
@@ -123,17 +123,27 @@ def demo(c, instance="instance"):
 @task
 def benchmark(c, rounds=8):
     """Measure stock Plone, the classic twin and the patches, and update benchmarks/RESULTS.md."""
+    _measure(c, ("stock", "classic", "woven"), rounds, "RESULTS.md")
+
+
+@task
+def benchmark_bulma(c, rounds=8):
+    """Measure the Bulma example, and update benchmarks/RESULTS-BULMA.md."""
+    _measure(c, ("bulma",), rounds, "RESULTS-BULMA.md")
+
+
+def _measure(c, setups, rounds, results):
     import tempfile
 
     with tempfile.TemporaryDirectory() as folder:
-        for setup in ("stock", "classic", "woven"):
+        for setup in setups:
             print(f"Measuring {setup} ...")
             c.run(
                 "uv run --no-sync --extra test python -W ignore benchmarks/measure.py "
                 f"{setup} --rounds {rounds} --output {folder}/{setup}.json"
             )
         c.run(f"uv run --no-sync python benchmarks/report.py {folder}")
-    c.run("cat benchmarks/RESULTS.md")
+    c.run(f"cat benchmarks/{results}")
 
 
 @task

@@ -1,0 +1,8 @@
+<tal:styles define="portal_state context/@@plone_portal_state;
+                    portal_url portal_state/portal_url;
+                    folder string:${portal_url}/++resource++collective.weavershowcase.bulma">
+  <link rel="stylesheet" href="${portal_url}/++theme++barceloneta/css/barceloneta-toolbar.min.css"
+        tal:condition="not:portal_state/anonymous" />
+  <link rel="stylesheet" href="${folder}/bulma.min.css" />
+  <link rel="stylesheet" href="${folder}/plone.css" />
+</tal:styles>

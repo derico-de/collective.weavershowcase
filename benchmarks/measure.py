@@ -24,6 +24,7 @@ from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
 from plone.browserlayer.utils import register_layer
+from plone.browserlayer.utils import unregister_layer
 from plone.weaver import engine
 from plone.weaver import metaconfigure
 from plone.weaver.interfaces import IPatch
@@ -33,13 +34,18 @@ from zope.component import getGlobalSiteManager
 from zope.dottedname.resolve import resolve
 from ZPublisher.WSGIPublisher import publish_module
 
+from collective.weavershowcase import bulma
 from collective.weavershowcase import classic
 from collective.weavershowcase import viewlets
 from collective.weavershowcase import views
 from collective.weavershowcase import woven
 from collective.weavershowcase.demo import create_demo_content
+from collective.weavershowcase.interfaces import IBulmaLayer
+from collective.weavershowcase.interfaces import IBulmaPatchesLayer
+from collective.weavershowcase.interfaces import IBulmaTransformLayer
 from collective.weavershowcase.interfaces import IClassicLayer
 from collective.weavershowcase.interfaces import ICollectiveWeavershowcaseLayer
+from collective.weavershowcase.tests.test_bulma import bootstrap_classes
 
 
 VISITOR_PAGES = {
@@ -78,6 +84,12 @@ class BenchmarkLayer(PloneSandboxLayer):
 
     def setUpZope(self, app, configurationContext):
         if self.setup == "stock":
+            return
+        if self.setup == "bulma":
+            self.loadZCML("overrides.zcml", package=plone.weaver)
+            start = process_time()
+            self.loadZCML(package=bulma)
+            self.startup_seconds = process_time() - start
             return
         self.loadZCML(package=views)
         self.loadZCML(package=viewlets)
@@ -121,6 +133,10 @@ def start_zope(setup):
 
 def request(name):
     """Publish a page and return the seconds of CPU time it takes."""
+    return publish(name)[0]
+
+
+def publish(name):
     path, _question_mark, query = PAGES[name].partition("?")
     environ = {
         "REQUEST_METHOD": "GET",
@@ -138,11 +154,13 @@ def request(name):
         environ["HTTP_AUTHORIZATION"] = f"Basic {AUTHORIZATION}"
     status = []
     start = process_time()
-    b"".join(publish_module(environ, lambda line, headers, exc_info=None: status.append(line)))
+    page = b"".join(
+        publish_module(environ, lambda line, headers, exc_info=None: status.append(line))
+    )
     seconds = process_time() - start
     if status != ["200 OK"]:
         raise RuntimeError(f"{name}: {status}")
-    return seconds
+    return seconds, page
 
 
 def measure(variants, rounds):
@@ -297,9 +315,50 @@ def measure_woven(layer, rounds):
     return result
 
 
+@contextmanager
+def site_with(layer):
+    """Activate a browser layer, and warm up the site after the change."""
+    if layer:
+        register_layer(layer, "benchmark")
+        transaction.commit()
+    request("Page")
+    request("Mail settings")
+    try:
+        yield
+    finally:
+        if layer:
+            unregister_layer("benchmark")
+            transaction.commit()
+
+
+def measure_bulma(layer, rounds):
+    ours = [patch for _name, patch in getGlobalSiteManager().getUtilitiesFor(IPatch)]
+    variants = {
+        "Stock Plone": lambda: site_with(None),
+        "Bulma, classes of Bootstrap": lambda: site_with(IBulmaLayer),
+        "Renamed by patches": lambda: site_with(IBulmaPatchesLayer),
+        "Renamed in the finished page": lambda: site_with(IBulmaTransformLayer),
+    }
+    result = {
+        "pages": measure(variants, rounds),
+        "patches": len(ours),
+        "startup_ms": round(layer.startup_seconds * 1000),
+        "first_use": first_use(ours),
+        "left": {},
+    }
+    for variant, activate in variants.items():
+        with activate():
+            result["left"][variant] = {
+                name: bootstrap_classes(publish(name)[1].decode()).total() for name in PAGES
+            }
+    with site_with(IBulmaPatchesLayer):
+        result["work"] = engine_work()
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("setup", choices=("stock", "classic", "woven"))
+    parser.add_argument("setup", choices=("stock", "classic", "woven", "bulma"))
     parser.add_argument("--rounds", type=int, default=8)
     parser.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args()
@@ -312,6 +371,8 @@ def main():
         transaction.commit()
     if arguments.setup == "woven":
         result = measure_woven(layer, arguments.rounds)
+    elif arguments.setup == "bulma":
+        result = measure_bulma(layer, arguments.rounds)
     else:
 
         @contextmanager
