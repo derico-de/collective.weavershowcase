@@ -1,0 +1,15 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="collective.weavershowcase">
+
+  <browser:page
+      name="weaver-showcase"
+      for="*"
+      class=".weaver_showcase.WeaverShowcase"
+      template="weaver_showcase.pt"
+      permission="zope2.View"
+      layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
+      />
+
+</configure>
