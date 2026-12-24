@@ -1,5 +1,5 @@
 <p id="showcase-notice"
-   class="alert alert-info w-100 mb-0"
+   class="alert alert-info ms-md-3 mb-0"
    i18n:domain="collective.weavershowcase"
 >
   <tal:text i18n:translate="">This site shows what an add-on can change in stock Plone.</tal:text>

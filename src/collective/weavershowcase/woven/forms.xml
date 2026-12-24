@@ -1,4 +1,6 @@
-<templates>
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
 
   <!-- Reaches the label of every required field: add forms, edit forms, control panels, login. -->
   <template id="weavershowcase.required" inherit="plone.app.z3cform:templates/widget.pt"

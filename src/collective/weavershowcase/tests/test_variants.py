@@ -22,6 +22,8 @@ VISITOR = [
     "no-such-page",
 ]
 MANAGER = [
+    "garden/basil",
+    "garden/listing_view",
     "garden/basil/edit",
     "garden/++add++Document",
     "@@overview-controlpanel",

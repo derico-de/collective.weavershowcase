@@ -63,6 +63,10 @@ def report(folder):
             [
                 [f"Check {woven['patches']} patches at startup", woven["startup_ms"]],
                 [
+                    f"Check {woven['more_checks']['patches']} more at startup",
+                    woven["more_checks"]["ms"],
+                ],
+                [
                     f"Weave and compile {woven['first_use']['templates']} templates on first use",
                     f"{woven['first_use']['ms']:.0f}",
                 ],

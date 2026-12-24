@@ -65,7 +65,7 @@
       <span class="reading-time" i18n:domain="collective.weavershowcase"
             tal:define="minutes context/@@showcase-helpers/reading_minutes"
             tal:condition="minutes">
-        &mdash;
+        —
         <tal:text i18n:translate="reading_time"><tal:minutes i18n:name="minutes">${minutes}</tal:minutes> min read</tal:text>
       </span>
     </section>

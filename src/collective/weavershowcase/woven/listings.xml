@@ -1,4 +1,6 @@
-<templates>
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
 
   <!-- Reaches the listing view, the summary view and every view that uses their macros. -->
   <template id="weavershowcase.listing" inherit="plone.app.contenttypes:listing"

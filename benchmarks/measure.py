@@ -56,6 +56,7 @@ MANAGER_PAGES = {
 PAGES = VISITOR_PAGES | MANAGER_PAGES
 MANY = (100, 500, 1000)
 CROWD = 100
+CHECKED = 100
 STOCK_PACKAGES = (
     "Products.CMFPlone",
     "plone.app.content",
@@ -257,6 +258,14 @@ def first_use(patches):
     return {"templates": len(names), "ms": round((process_time() - start) * 1000, 1)}
 
 
+def check_seconds(patches):
+    """Return the seconds that Plone takes at startup to check these patches."""
+    start = process_time()
+    for patch in patches:
+        metaconfigure.check_patch(patch)
+    return process_time() - start
+
+
 def measure_woven(layer, rounds):
     ours = [patch for _name, patch in getGlobalSiteManager().getUtilitiesFor(IPatch)]
     extra = many_patches(max(MANY), stock_templates())
@@ -275,6 +284,11 @@ def measure_woven(layer, rounds):
         "first_use": first_use(ours),
         "work": {},
     }
+    with registered(extra[:CHECKED]):
+        result["more_checks"] = {
+            "patches": CHECKED,
+            "ms": round(check_seconds(extra[:CHECKED]) * 1000),
+        }
     with registered(crowd):
         result["crowd"] = {"patches": CROWD, **first_use(crowd)}
     for variant, activate in variants.items():

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.weavershowcase\n"
-"POT-Creation-Date: 2026-12-24\n"
+"POT-Creation-Date: 2026-12-24 21:16+0000\n"
 "PO-Revision-Date: 2026-12-24\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -13,3 +13,289 @@ msgstr ""
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: collective.weavershowcase\n"
+
+#: collective/weavershowcase/classic/overrides/plone.app.z3cform.templates.widget.pt:27
+#: collective/weavershowcase/woven/forms.xml
+msgid "(required)"
+msgstr ""
+
+#: collective/weavershowcase/classic/toplink.pt:5
+#: collective/weavershowcase/woven/page.xml
+msgid "Back to top"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:124
+msgid "Badge in the portlet with recent changes"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:43
+msgid "Better choice"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:83
+msgid "Breadcrumbs with schema.org data"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/Products.CMFPlone.controlpanel.browser.overview.pt:24
+#: collective/weavershowcase/woven/controlpanels.xml
+msgid "Categories"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:39
+msgid "Change"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:22
+msgid "Changes to stock Plone"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:40
+msgid "Classic mechanism"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:104
+msgid "Column with the tags"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:167
+msgid "Content type in the search results"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:99
+msgid "Count, tags and a badge for new items"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:105
+msgid "Date below each picture"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:103
+msgid "Described “Read more” links"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:116
+msgid "Description in the news portlet"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:155
+msgid "E-mail addresses in the user list"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/Products.CMFPlone.browser.login.templates.login.pt:21
+#: collective/weavershowcase/woven/forms.xml
+msgid "Editors only. You can read this site without logging in."
+msgstr ""
+
+#: collective/weavershowcase/cases.py:23
+msgid "Either"
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:15
+msgid "Example add-on: stock Plone changed with plone.weaver patches"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:160
+msgid "Jump links in the add-ons control panel"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:137
+msgid "Jump links in the site setup"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:24
+msgid "Keep the classic way"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:41
+msgid "Lines, classic"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:42
+msgid "Lines, patch"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:72
+msgid "Link back to the top"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:150
+msgid "Link from a control panel to its registry records"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:108
+msgid "Listing with cards"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:19
+msgid "Macros and slots"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/plone.app.contenttypes.browser.templates.listing.pt:93
+#: collective/weavershowcase/classic/portlets/recent.pt:68
+#: collective/weavershowcase/woven/listings.xml
+msgid "New"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:79
+msgid "New slot for a banner"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:165
+msgid "Note above the login form"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:64
+msgid "Notice in the page header"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:132
+msgid "Number of children in the navigation portlet"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:106
+msgid "Page number below a batch"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:91
+msgid "Pages with the same tags"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:22
+msgid "Patch"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:26
+msgid "Patches of plone.weaver make these changes on this site."
+msgstr ""
+
+#: collective/weavershowcase/cases.py:18
+msgid "Portlet renderer"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:88
+msgid "Reading time in the byline"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/Products.CMFPlone.browser.templates.error_message.pt:27
+#: collective/weavershowcase/woven/forms.xml
+msgid "Search"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:171
+msgid "Search form on the 404 page"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/Products.CMFPlone.browser.templates.error_message.pt:25
+#: collective/weavershowcase/woven/forms.xml
+msgid "Search this site"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/Products.CMFPlone.controlpanel.browser.quickinstaller.pt:32
+#: collective/weavershowcase/woven/controlpanels.xml
+msgid "Sections"
+msgstr ""
+
+#: collective/weavershowcase/classic/notice.pt:6
+#: collective/weavershowcase/woven/page.xml
+msgid "See all changes"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:80
+msgid "Site name next to the logo"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:142
+msgid "Tab for the add-ons in every control panel"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/plone.app.contenttypes.browser.templates.listing_tabular.pt:60
+#: collective/weavershowcase/woven/listings.xml
+msgid "Tags"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:15
+msgid "Template override (z3c.jbot)"
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:23
+msgid "The same changes with viewlets and template overrides, in place of the patches"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:164
+msgid "The word “required” in every form"
+msgstr ""
+
+#: collective/weavershowcase/classic/overrides/plone.app.registry.browser.templates.controlpanel_layout.pt:35
+#: collective/weavershowcase/woven/controlpanels.xml
+msgid "These settings in the configuration registry"
+msgstr ""
+
+#: collective/weavershowcase/classic/notice.pt:5
+#: collective/weavershowcase/woven/page.xml
+msgid "This site shows what an add-on can change in stock Plone."
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:31
+msgid "Uninstalls collective.weavershowcase"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:20
+msgid "View of its own"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:17
+msgid "Viewlet with logic"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:16
+msgid "Viewlet without logic"
+msgstr ""
+
+#: collective/weavershowcase/views/weaver_showcase.pt:29
+msgid "Viewlets and template overrides make these changes on this site."
+msgstr ""
+
+#: collective/weavershowcase/cases.py:89
+msgid "Visible heading above the tags"
+msgstr ""
+
+#: collective/weavershowcase/cases.py:81
+msgid "Visible link to the advanced search"
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:15
+msgid "Weaver Showcase"
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:23
+msgid "Weaver Showcase (classic twin)"
+msgstr ""
+
+#: collective/weavershowcase/configure.zcml:31
+msgid "Weaver Showcase (uninstall)"
+msgstr ""
+
+#: collective/weavershowcase/viewlets/related.pt:6
+msgid "With the same tags"
+msgstr ""
+
+#. Default: "Page ${page} of ${pages}"
+#: collective/weavershowcase/classic/overrides/plone.batching.batchnavigation.pt:159
+#: collective/weavershowcase/woven/listings.xml
+msgid "batch_position"
+msgstr ""
+
+#. Default: "${count} items"
+#: collective/weavershowcase/classic/overrides/plone.app.contenttypes.browser.templates.listing.pt:43
+msgid "listing_count"
+msgstr ""
+
+#. Default: "${minutes} min read"
+#: collective/weavershowcase/classic/overrides/plone.app.layout.viewlets.document_byline.pt:69
+msgid "reading_time"
+msgstr ""
+
+#. Default: "${patches} lines of patches replace ${copies} lines of copied templates."
+#: collective/weavershowcase/views/weaver_showcase.pt:16
+msgid "showcase_hero"
+msgstr ""

@@ -76,6 +76,7 @@ behaviors = []
 services = []
 views = ["weaver-showcase", "showcase-helpers"]
 viewlets = ["notice", "toplink", "related"]
+languages = ["de"]
 
 [tool.plone.project.settings]
 plone_version = "6.2.4"

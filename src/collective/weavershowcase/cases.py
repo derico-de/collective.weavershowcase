@@ -61,7 +61,7 @@ class Case:
 
 CASES = (
     Case(
-        _("Notice above the header"),
+        _("Notice in the page header"),
         "weavershowcase.notice",
         "",
         MARKUP_VIEWLET,

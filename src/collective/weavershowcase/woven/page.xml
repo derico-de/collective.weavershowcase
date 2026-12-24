@@ -1,10 +1,12 @@
-<templates>
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
 
   <!-- The Barceloneta theme copies the content of #portal-header, but not what is next to it. -->
   <template id="weavershowcase.notice" inherit="Products.CMFPlone:main_template"
             layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
     <xpath expr="//div[@id='portal-header']" position="inside">
-      <p id="showcase-notice" class="alert alert-info w-100 mb-0" i18n:domain="collective.weavershowcase">
+      <p id="showcase-notice" class="alert alert-info ms-md-3 mb-0" i18n:domain="collective.weavershowcase">
         <tal:text i18n:translate="">This site shows what an add-on can change in stock Plone.</tal:text>
         <a href="${portal_url}/@@weaver-showcase" i18n:translate="">See all changes</a>
       </p>
@@ -73,7 +75,7 @@
       <span class="reading-time" i18n:domain="collective.weavershowcase"
             tal:define="minutes context/@@showcase-helpers/reading_minutes"
             tal:condition="minutes">
-        &mdash;
+        —
         <tal:text i18n:translate="reading_time"><tal:minutes i18n:name="minutes">${minutes}</tal:minutes> min read</tal:text>
       </span>
     </xpath>
