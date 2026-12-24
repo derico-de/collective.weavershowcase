@@ -26,7 +26,6 @@ dependencies = [
     "Plone>=6.2",
     "plone.weaver",
     "z3c.jbot",
-    "setuptools<81",
     "plone.classicui",
     "Paste",
     "plone.app.caching",
