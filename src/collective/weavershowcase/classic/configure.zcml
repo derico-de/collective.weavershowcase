@@ -14,7 +14,7 @@
 
   <browser:viewlet
       name="collective.weavershowcase.notice"
-      manager="plone.app.layout.viewlets.interfaces.IGlobalStatusMessage"
+      manager="plone.app.layout.viewlets.interfaces.IPortalHeader"
       class="plone.app.layout.viewlets.common.ViewletBase"
       template="notice.pt"
       layer="collective.weavershowcase.interfaces.IClassicLayer"

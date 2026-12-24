@@ -72,12 +72,12 @@
     </section>
 
     <div id="viewlet-above-content" tal:content="structure provider:plone.abovecontent" />
-      <metal:hero define-slot="hero_slot" />
-    
 
     <article id="portal-column-content">
 
-      <metal:block define-slot="content">
+      
+      <metal:hero define-slot="hero_slot" />
+    <metal:block define-slot="content">
 
       <metal:content metal:define-macro="content">
 

@@ -39,5 +39,6 @@
   <include package=".viewlets" />
   <include package=".woven" />
   <include package=".classic" />
+  <include package=".upgrades" />
 
 </configure>

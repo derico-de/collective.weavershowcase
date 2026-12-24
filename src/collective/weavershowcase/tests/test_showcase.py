@@ -60,6 +60,14 @@ def test_profiles_leave_one_layer(install, variant, layer):
     assert ours & set(registered_layers()) == ({layer} if layer else set())
 
 
+def test_upgrade_removes_the_classic_layer(portal, install):
+    install("classic")
+    portal.portal_setup.setLastVersionForProfile("collective.weavershowcase:default", "1000")
+    portal.portal_setup.upgradeProfile("collective.weavershowcase:default")
+    assert IClassicLayer not in registered_layers()
+    assert ICollectiveWeavershowcaseLayer in registered_layers()
+
+
 class TestRelatedViewlet:
     def test_lists_pages_with_the_same_tag(self, install, open_page):
         install("woven")

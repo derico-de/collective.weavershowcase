@@ -9,7 +9,9 @@ from plone.weaver.interfaces import WeaveError
 from plone.weaver.metaconfigure import resolve_template
 from plone.weaver.patch import Operation
 from Products.PageTemplates.ZopePageTemplate import ZopePageTemplate
+from zope.component import getSiteManager
 from zope.component import getUtility
+from zope.i18n.simpletranslationdomain import SimpleTranslationDomain
 
 
 NEW_BADGE = '<span class="badge bg-success">New</span>'
@@ -63,19 +65,19 @@ def test_content_added_inside_an_element_with_tal_content_is_lost(portal, own_co
 
 
 def test_content_added_inside_a_translated_element_is_lost_in_the_translation(portal):
-    template = "<a i18n:domain='plone' i18n:translate='read_more'>Read More&hellip;</a>"
+    template = "<a i18n:domain='garden' i18n:translate='read_more'>Read more</a>"
     patched = Operation("//a", "inside", payload="<b>added</b>").apply(template, "my.patch")
     page = ZopePageTemplate("page", patched).__of__(portal)
-    portal.REQUEST["LANGUAGE"] = "de"
-    html = page()
-    assert "Weiterlesen" in html
-    assert "added" not in html
+    assert page() == "<a>Read more<b>added</b></a>"
+    domain = SimpleTranslationDomain("garden", {("en", "read_more"): "Keep reading"})
+    getSiteManager().registerUtility(domain, name="garden")
+    assert page() == "<a>Keep reading</a>"
 
 
 def test_site_managers_can_hide_a_viewlet_but_not_a_patch(portal, install, open_page):
     storage = getUtility(IViewletSettingsStorage)
     storage.setHidden(
-        "plone.globalstatusmessage", portal.getCurrentSkinName(), ("collective.weavershowcase.notice",)
+        "plone.portalheader", portal.getCurrentSkinName(), ("collective.weavershowcase.notice",)
     )
     install("classic")
     assert "showcase-notice" not in open_page("garden/basil")

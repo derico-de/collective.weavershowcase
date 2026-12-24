@@ -17,4 +17,4 @@ class RelatedViewlet(ViewletBase):
             return []
         brains = api.content.find(Subject=tags, sort_on="modified", sort_order="descending")
         own_uid = self.context.UID()
-        return [brain for brain in brains[: self.limit + 1] if brain.UID != own_uid][: self.limit]
+        return [brain for brain in brains if own_uid != brain.UID][: self.limit]

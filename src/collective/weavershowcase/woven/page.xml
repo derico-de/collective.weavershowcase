@@ -1,10 +1,10 @@
 <templates>
 
-  <!-- The Barceloneta theme drops what is outside of the places it copies. Status messages are one of them. -->
+  <!-- The Barceloneta theme copies the content of #portal-header, but not what is next to it. -->
   <template id="weavershowcase.notice" inherit="Products.CMFPlone:main_template"
             layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
-    <xpath expr="//section[@id='global_statusmessage']/tal:message" position="after">
-      <p id="showcase-notice" class="alert alert-info" i18n:domain="collective.weavershowcase">
+    <xpath expr="//div[@id='portal-header']" position="inside">
+      <p id="showcase-notice" class="alert alert-info w-100 mb-0" i18n:domain="collective.weavershowcase">
         <tal:text i18n:translate="">This site shows what an add-on can change in stock Plone.</tal:text>
         <a href="${portal_url}/@@weaver-showcase" i18n:translate="">See all changes</a>
       </p>

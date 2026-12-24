@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.weavershowcase">
+
+  <genericsetup:upgradeSteps
+      source="1000"
+      destination="1001"
+      profile="collective.weavershowcase:default">
+
+    <genericsetup:upgradeStep
+        title="Remove the layer of the classic twin"
+        description="A site shows the patches or the classic twin, never both."
+        handler=".v1001.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

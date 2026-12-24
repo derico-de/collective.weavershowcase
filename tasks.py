@@ -1,4 +1,5 @@
 """Invoke tasks for collective.weavershowcase."""
+
 from invoke import task
 
 
@@ -29,7 +30,7 @@ def shell(c, instance="instance"):
 @task
 def test(c, verbose=False):
     """Run tests."""
-    cmd = "uv run --extra test pytest"
+    cmd = "uv run --extra test pytest -n 3"
     if verbose:
         cmd += " -v"
     c.run(cmd)
@@ -38,11 +39,7 @@ def test(c, verbose=False):
 @task
 def create_instance(c, name="instance", port=8080):
     """Create a new Zope instance using the zope_instance template."""
-    cmd = (
-        f"copier copy --trust --defaults "
-        f"--data instance_name={name} "
-        f"--data port={port} "
-    )
+    cmd = f"copier copy --trust --defaults --data instance_name={name} --data port={port} "
     cmd += "~/.copier-templates/plone-copier-templates/zope_instance ."
     c.run(cmd)
 
@@ -76,11 +73,7 @@ def reconfigure(c, target="instance", name="instance"):
         return
     config = RECONFIGURE_TARGETS[target]
     answers_file = config["answers_file"].format(name=name)
-    cmd = (
-        f"copier recopy --trust --overwrite "
-        f"-a {answers_file} "
-        f"{config['template']} ."
-    )
+    cmd = f"copier recopy --trust --overwrite -a {answers_file} {config['template']} ."
     c.run(cmd, pty=True)
 
 
@@ -90,28 +83,26 @@ def create_site(c, site_id="Plone", instance="instance"):
     import os
     import tempfile
 
-    project_title = 'Weaver Showcase'
-    project_description = 'Example add-on: stock Plone changed with plone.weaver patches, next to the same changes with viewlets and template overrides'
-    script = '''\
+    script = """
 from Testing.makerequest import makerequest
 import transaction
 app = makerequest(app)
 from plone.distribution.api import site as site_api
 site_api.create(
     app,
-    'classic',
+    "classic",
     {
-        "site_id": %r,
-        "title": %r,
-        "description": %r,
+        "site_id": "SITE_ID",
+        "title": "Weaver Showcase",
+        "description": "What an add-on can change in stock Plone",
         "default_language": "en",
         "portal_timezone": "UTC",
         "setup_content": False,
     },
 )
 transaction.commit()
-print("Created site:", %r)
-''' % (site_id, project_title, project_description, site_id)
+print("Created site: SITE_ID")
+""".replace("SITE_ID", site_id)
     with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False) as f:
         f.write(script)
         script_path = f.name
@@ -119,6 +110,30 @@ print("Created site:", %r)
         c.run(f"uv run zconsole run var/{instance}/etc/zope.conf {script_path}")
     finally:
         os.unlink(script_path)
+
+
+@task
+def demo(c, instance="instance"):
+    """Create the sites Stock, Woven and Classic with the same demo content."""
+    c.run(
+        f"uv run --no-sync zconsole run var/{instance}/etc/zope.conf scripts/create_demo_sites.py"
+    )
+
+
+@task
+def benchmark(c, rounds=8):
+    """Measure stock Plone, the classic twin and the patches, and update benchmarks/RESULTS.md."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as folder:
+        for setup in ("stock", "classic", "woven"):
+            print(f"Measuring {setup} ...")
+            c.run(
+                "uv run --no-sync --extra test python -W ignore benchmarks/measure.py "
+                f"{setup} --rounds {rounds} --output {folder}/{setup}.json"
+            )
+        c.run(f"uv run --no-sync python benchmarks/report.py {folder}")
+    c.run("cat benchmarks/RESULTS.md")
 
 
 @task

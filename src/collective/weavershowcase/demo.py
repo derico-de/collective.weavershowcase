@@ -9,6 +9,7 @@ from plone.app.portlets.portlets import navigation
 from plone.app.portlets.portlets import news
 from plone.app.portlets.portlets import recent
 from plone.app.textfield.value import RichTextValue
+from plone.i18n.normalizer.interfaces import IURLNormalizer
 from plone.namedfile.file import NamedBlobImage
 from plone.portlets.interfaces import IPortletAssignmentMapping
 from plone.portlets.interfaces import IPortletManager
@@ -16,7 +17,9 @@ from zope.component import getMultiAdapter
 from zope.component import getUtility
 
 
-HERBS = "Basil Chives Coriander Dill Fennel Lovage Marjoram Mint Oregano Parsley Rosemary Sage Thyme"
+HERBS = (
+    "Basil Chives Coriander Dill Fennel Lovage Marjoram Mint Oregano Parsley Rosemary Sage Thyme"
+)
 VEGETABLES = "Beetroot Carrot Chard Courgette Kale Leek Onion Pea Pumpkin Radish Spinach Tomato"
 PHOTOS = {"Seedlings": "#7a9e4f", "Raised bed": "#8b6b4a", "Harvest": "#c8553d"}
 SENTENCE = "Sow {name} in loose soil, keep it moist and thin the seedlings after two weeks. "
@@ -46,7 +49,8 @@ def create_demo_content(portal):
 
 
 def _create(container, portal_type, title, description):
-    content = api.content.create(container, portal_type, title=title, description=description)
+    name = getUtility(IURLNormalizer).normalize(title)
+    content = api.content.create(container, portal_type, name, title, description=description)
     if api.content.get_state(content, default="published") != "published":
         api.content.transition(content, "publish")
     return content
