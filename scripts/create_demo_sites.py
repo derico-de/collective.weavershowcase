@@ -15,6 +15,9 @@ PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic", "Bulma": "bul
 app = makerequest(app)  # noqa: F821
 app.REQUEST["PARENTS"] = [app]
 setRequest(app.REQUEST)
+# A fresh checkout has no user, because git ignores the file inituser.
+if not app.acl_users.getUserById("admin"):
+    app.acl_users._doAddUser("admin", "admin", ["Manager"], [])
 newSecurityManager(None, app.acl_users.getUserById("admin").__of__(app.acl_users))
 for site_id, profile in PROFILES.items():
     if site_id in app.objectIds():

@@ -1,5 +1,7 @@
 """Invoke tasks for collective.weavershowcase."""
 
+from pathlib import Path
+
 from invoke import task
 
 
@@ -115,6 +117,7 @@ print("Created site: SITE_ID")
 @task
 def demo(c, instance="instance"):
     """Create the sites Stock, Woven, Classic and Bulma with the same demo content."""
+    Path(f"var/{instance}/var").mkdir(exist_ok=True)
     c.run(
         f"uv run --no-sync zconsole run var/{instance}/etc/zope.conf scripts/create_demo_sites.py"
     )

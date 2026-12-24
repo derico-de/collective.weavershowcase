@@ -48,6 +48,9 @@ uv run invoke start
 | <http://localhost:8080/Classic> | with viewlets and template overrides |
 | <http://localhost:8080/Bulma> | with the CSS framework Bulma |
 
+Log in as `admin` with the password `admin`, or with your own if the instance
+already has a user of that name.
+
 On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
 The other two variants are hidden there. Their profiles are
 `collective.weavershowcase:classic` and `collective.weavershowcase:bulma`.
