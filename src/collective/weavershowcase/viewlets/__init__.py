@@ -1,0 +1,1 @@
+"""Viewlets for collective.weavershowcase."""

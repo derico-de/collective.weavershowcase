@@ -1,0 +1,14 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="collective.weavershowcase">
+
+  <browser:viewlet
+      name="notice"
+      for="*"
+      manager="plone.portaltop"
+      class=".notice.NoticeViewlet"
+      permission="zope2.View"
+      />
+
+</configure>
