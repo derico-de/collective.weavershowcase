@@ -8,10 +8,10 @@ Only stock Plone has the Diazo theme here. Compare the last two rows with the se
 
 | Setup | Page | Listing | Table | Search | Edit form | Site setup | Mail settings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Stock Plone | 30 | 36 | 37 | 24 | 65 | 85 | 72 |
-| Bulma, classes of Bootstrap | 28 | 33 | 33 | 21 | 63 | 83 | 69 |
-| Renamed by patches | 28 | 33 | 33 | 22 | 63 | 125 | 113 |
-| Renamed in the finished page | 29 | 35 | 35 | 23 | 64 | 86 | 70 |
+| Stock Plone | 30 | 36 | 36 | 24 | 66 | 86 | 72 |
+| Bulma, classes of Bootstrap | 27 | 32 | 32 | 21 | 62 | 81 | 69 |
+| Renamed by patches | 27 | 32 | 32 | 21 | 62 | 82 | 68 |
+| Renamed in the finished page | 29 | 34 | 34 | 23 | 63 | 84 | 70 |
 
 ## Classes of Bootstrap that are left in the page
 
@@ -26,13 +26,13 @@ Only stock Plone has the Diazo theme here. Compare the last two rows with the se
 
 | Work | Page | Listing | Table | Search | Edit form | Site setup | Mail settings |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Look for patches | 0.9 | 0.9 | 0.9 | 0.7 | 1.9 | 1.0 | 1.3 |
-| Weave again | 0 | 0 | 0 | 0 | 0 | 49 | 49 |
+| Look for patches | 0.8 | 0.8 | 0.8 | 0.6 | 1.6 | 0.8 | 1.2 |
+| Weave again | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Once per process, in ms
 
 | Step | ms |
 | --- | ---: |
-| Make 163 patches at startup | 865 |
-| Weave and compile 158 templates on first use | 4857 |
+| Make 163 patches at startup | 834 |
+| Weave and compile 158 templates on first use | 4740 |
 

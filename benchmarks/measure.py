@@ -259,7 +259,7 @@ def engine_work():
         lookups, weaves = [0, 0], [0, 0]
         with (
             timed(engine, "active_patches", lookups),
-            timed(engine, "cook_woven", weaves),
+            timed(engine, "weave", weaves),
         ):
             request(name)
         work[name] = {

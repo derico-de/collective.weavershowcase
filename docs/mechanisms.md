@@ -117,12 +117,12 @@ ms are noise.
 - **Many patches cost little.** Each request looks through all registered
   patches 31 to 81 times. With 1026 patches this takes 3 to 8 ms, with 26 less
   than 1 ms.
-- **Control panels get about 43 ms slower**, 165 in place of 123 ms for the site
-  setup. The cause is the one patch of `prefs_main_template`. Plone makes a new
-  template object for every request, so plone.weaver weaves and compiles it again
-  each time. A cache in plone.weaver that outlives the template object removes
-  this. In an experiment the site setup took 122 ms with the patches and 116 ms
-  without.
+- **Control panels cost the same too, with a cache.** Plone makes a new template
+  object for `prefs_main_template` in every request. plone.weaver keeps the woven
+  template, so it does not weave it again (tested). The tables in `RESULTS.md`
+  are from before this cache. They show the site setup 43 ms slower with patches.
+  With the cache, the [Bulma example](../benchmarks/RESULTS-BULMA.md) has no such
+  difference.
 - **Startup takes longer.** Plone checks each patch when it starts: 2.7 seconds
   for 26 patches, 7.3 seconds for 100 more.
 - **The first request of a template is slower.** Weaving and compiling the 23
