@@ -11,4 +11,12 @@
       permission="zope2.View"
       />
 
+  <browser:viewlet
+      name="toplink"
+      for="*"
+      manager="plone.portalfooter"
+      class=".toplink.TopLinkViewlet"
+      permission="zope2.View"
+      />
+
 </configure>

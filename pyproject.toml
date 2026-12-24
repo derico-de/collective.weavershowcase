@@ -73,7 +73,7 @@ content_types = []
 behaviors = []
 services = []
 views = ["weaver-showcase", "showcase-helpers"]
-viewlets = ["notice"]
+viewlets = ["notice", "toplink"]
 
 [tool.plone.project.settings]
 plone_version = "6.2.4"
