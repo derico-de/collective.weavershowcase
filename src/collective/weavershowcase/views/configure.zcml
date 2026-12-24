@@ -12,4 +12,12 @@
       layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
       />
 
+  <browser:page
+      name="showcase-helpers"
+      for="*"
+      class=".showcase_helpers.ShowcaseHelpers"
+      permission="zope2.View"
+      layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
+      />
+
 </configure>
