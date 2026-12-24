@@ -1,0 +1,23 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="collective.weavershowcase">
+
+  <include package="plone.weaver" />
+
+  <plone:weave file="page.xml" />
+  <plone:weave file="listings.xml" />
+  <plone:weave file="portlets.xml" />
+  <plone:weave file="controlpanels.xml" />
+  <plone:weave file="forms.xml" />
+
+  <browser:page
+      name="cards_view"
+      for="plone.dexterity.interfaces.IDexterityContainer"
+      class=".cards.CardsView"
+      layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
+      permission="zope2.View"
+      />
+
+</configure>

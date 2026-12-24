@@ -1,0 +1,80 @@
+<templates>
+
+  <!-- Reaches the listing view, the summary view and every view that uses their macros. -->
+  <template id="weavershowcase.listing" inherit="plone.app.contenttypes:listing"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//tal:results" position="attributes">
+      <attribute name="define" add="helpers nocall:context/@@showcase-helpers" separator="; " />
+    </xpath>
+    <xpath expr="//tal:listing" position="before">
+      <p class="showcase-count text-muted small" i18n:domain="collective.weavershowcase"
+         tal:condition="python:batch" i18n:translate="listing_count">
+        <tal:count i18n:name="count">${python:batch.sequence_length}</tal:count> items
+      </p>
+    </xpath>
+    <xpath expr="//div[@metal:define-macro='listitem']/div[1]/a" position="after">
+      <span class="badge bg-success" i18n:domain="collective.weavershowcase"
+            tal:condition="python:helpers.is_new(item_created)" i18n:translate="">New</span>
+    </xpath>
+    <xpath expr="//metal:block[@metal:define-macro='document_byline']" position="inside">
+      <div class="showcase-tags mb-1" tal:define="tags python:item.Subject()" tal:condition="tags">
+        <tal:tag repeat="tag tags"><span class="badge bg-light text-dark">${tag}</span></tal:tag>
+      </div>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.summary" inherit="plone.app.contenttypes:listing_summary"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//h2[@metal:define-macro='listitem']" position="attributes">
+      <attribute name="id">entry-${repeat/item/number}</attribute>
+    </xpath>
+    <xpath expr="//a[@i18n:translate='read_more']" position="attributes">
+      <attribute name="aria-describedby">entry-${repeat/item/number}</attribute>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.tabular" inherit="plone.app.contenttypes:listing_tabular"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//thead/tr/th[@i18n:translate='image']" position="before">
+      <th class="text-nowrap" i18n:domain="collective.weavershowcase" i18n:translate="">Tags</th>
+    </xpath>
+    <xpath expr="//tr[@metal:define-macro='listitem']/td[last()]" position="before">
+      <td class="showcase-tags">${python:', '.join(item.Subject())}</td>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.album" inherit="plone.app.contenttypes:listing_album"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//tal:images//div[hasclass('card-body')]" position="after">
+      <div class="card-footer small text-muted">${python:view.toLocalizedTime(image.CreationDate())}</div>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.batch" inherit="plone.batching:batchnavigation"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//nav[@tal:condition='batch/multiple_pages']" position="after">
+      <p class="showcase-pages small text-muted text-center" i18n:domain="collective.weavershowcase"
+         tal:condition="batch/multiple_pages" i18n:translate="batch_position">
+        Page <tal:page i18n:name="page">${batch/pagenumber}</tal:page>
+        of <tal:pages i18n:name="pages">${batch/lastpage}</tal:pages>
+      </p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.cards" mode="primary" inherit="plone.app.contenttypes:listing">
+    <xpath expr="//div[@metal:define-slot='entries']" position="attributes">
+      <attribute name="class">row row-cols-1 row-cols-md-3 g-4</attribute>
+    </xpath>
+    <xpath expr="//metal:block[@metal:define-slot='entry']/article" position="replace">
+      <article class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="card-title h5"><a class="stretched-link" href="${item_link}">${item_title}</a></h2>
+            <p class="card-text" tal:condition="item_description">${item_description}</p>
+          </div>
+        </div>
+      </article>
+    </xpath>
+  </template>
+
+</templates>

@@ -1,0 +1,26 @@
+<templates>
+
+  <template id="weavershowcase.news-portlet" inherit="plone.app.portlets:portlets/news.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//time[hasclass('portletItemDetails')]" position="after">
+      <p class="small text-muted mb-0" tal:condition="obj/Description">${obj/Description}</p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.recent-portlet" inherit="plone.app.portlets:portlets/recent.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//li/time" position="after">
+      <span class="badge bg-success" i18n:domain="collective.weavershowcase"
+            tal:define="helpers nocall:context/@@showcase-helpers"
+            tal:condition="python:helpers.is_new(obj.CreationDate)" i18n:translate="">New</span>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.navigation-portlet" inherit="plone.app.portlets:portlets/navigation_recurse.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//span[@tal:replace='node/Title']" position="after">
+      <span class="badge bg-light text-dark" tal:condition="children">${python:len(children)}</span>
+    </xpath>
+  </template>
+
+</templates>

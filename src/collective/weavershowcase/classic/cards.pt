@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/@@main_template/macros/master"
+>
+  <body>
+    <metal:content-core fill-slot="content-core">
+      <metal:listing use-macro="context/@@listing_view/macros/content-core">
+        <metal:entries fill-slot="entries">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+            <metal:repeat use-macro="context/@@listing_view/macros/entries">
+              <metal:entry fill-slot="entry">
+                <article class="col">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h2 class="card-title h5"><a class="stretched-link" href="${item_link}">${item_title}</a></h2>
+                      <p class="card-text" tal:condition="item_description">${item_description}</p>
+                    </div>
+                  </div>
+                </article>
+              </metal:entry>
+            </metal:repeat>
+          </div>
+        </metal:entries>
+      </metal:listing>
+    </metal:content-core>
+  </body>
+</html>

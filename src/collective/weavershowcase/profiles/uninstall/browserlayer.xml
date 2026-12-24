@@ -4,4 +4,8 @@
       name="collective.weavershowcase"
       remove="True"
       />
+  <layer
+      name="collective.weavershowcase.classic"
+      remove="True"
+      />
 </layers>

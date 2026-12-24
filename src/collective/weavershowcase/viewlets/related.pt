@@ -1,0 +1,12 @@
+<section id="showcase-related"
+         class="card my-3"
+         tal:condition="view/pages"
+         i18n:domain="collective.weavershowcase"
+>
+  <h2 class="card-header h5" i18n:translate="">With the same tags</h2>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item" tal:repeat="page view/pages">
+      <a href="${page/getURL}">${page/Title}</a>
+    </li>
+  </ul>
+</section>

@@ -3,7 +3,7 @@ name = "collective.weavershowcase"
 version = "1.0.0a1"
 description = "Example add-on: stock Plone changed with plone.weaver patches, next to the same changes with viewlets and template overrides"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "GPL-2.0-or-later"}
 authors = [
     {name = "Maik Derstappen", email = "md@derico.de"}
@@ -17,7 +17,6 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
@@ -25,6 +24,8 @@ keywords = ["Plone", "CMS"]
 
 dependencies = [
     "Plone>=6.2",
+    "plone.weaver",
+    "z3c.jbot",
     "setuptools<81",
     "plone.classicui",
     "Paste",
@@ -37,6 +38,7 @@ test = [
     "pytest",
     "pytest-cov",
     "pytest-plone>=0.5.0",
+    "pytest-xdist",
     "plone.app.testing",
     "plone.testing",
 ]
@@ -91,7 +93,7 @@ omit = ["*/tests/*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -126,5 +128,8 @@ preview = true
 [tool.uv]
 constraint-dependencies = ["Products.CMFPlone==6.2.4"]
 
+[tool.uv.sources]
+"plone.weaver" = { path = "../plone.weaver", editable = true }
+
 [dependency-groups]
-dev = ["invoke", "watchdog"]
+dev = ["invoke", "ruff", "watchdog"]

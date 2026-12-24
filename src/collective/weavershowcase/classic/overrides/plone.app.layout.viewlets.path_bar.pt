@@ -1,0 +1,26 @@
+
+<nav id="portal-breadcrumbs"
+     aria-label="breadcrumb"
+     tal:define="
+       breadcrumbs python:view.breadcrumbs;
+     "
+     i18n:attributes="aria-label"
+     i18n:domain="plone"
+>
+  <div class="container">
+    <ol itemscope="itemscope" itemtype="https://schema.org/BreadcrumbList" class="breadcrumb">
+      <li itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem" class="breadcrumb-item"><a itemprop="item" href="${python:view.navigation_root_url}"
+           i18n:translate="tabs_home"
+        >Home</a><meta itemprop="position" content="1" /></li>
+      <tal:loop tal:repeat="crumb breadcrumbs">
+        <li itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem" class="breadcrumb-item"
+            tal:condition="not: repeat/crumb/end"
+        ><a itemprop="item" href="${python:crumb['absolute_url']}">${python:crumb['Title']}</a><meta itemprop="position" content="${python:repeat['crumb'].number() + 1}" /></li>
+        <li itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem" class="breadcrumb-item active"
+            aria-current="page"
+            tal:condition="repeat/crumb/end"
+        >${python:crumb['Title']}<meta itemprop="position" content="${python:repeat['crumb'].number() + 1}" /></li>
+      </tal:loop>
+    </ol>
+  </div>
+</nav>

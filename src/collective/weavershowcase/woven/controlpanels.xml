@@ -1,0 +1,60 @@
+<templates>
+
+  <template id="weavershowcase.site-setup" inherit="Products.CMFPlone:controlpanel/browser/overview.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//div[@metal:fill-slot='prefs_configlet_main']/header" position="inside">
+      <nav id="showcase-categories" class="nav nav-pills mb-4" aria-label="Categories"
+           i18n:domain="collective.weavershowcase" i18n:attributes="aria-label">
+        <tal:category repeat="category view/categories">
+          <a class="nav-link" href="#category-${category/id}" i18n:domain="plone"
+             tal:condition="python:view.sublists(category['id'])"
+             tal:content="category/title" i18n:translate="">Category</a>
+        </tal:category>
+      </nav>
+    </xpath>
+    <xpath expr="//section[hasclass('controlPanelSection')]" position="attributes">
+      <attribute name="id">category-${category/id}</attribute>
+    </xpath>
+  </template>
+
+  <!-- Reaches all control panels that are not the overview. -->
+  <template id="weavershowcase.addons-tab" inherit="Products.CMFPlone:prefsmaintemplate"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//ul[hasclass('nav-tabs')]" position="inside">
+      <li class="nav-item ms-auto">
+        <a class="nav-link" href="${portal_url}/prefs_install_products_form" i18n:translate="">Add-ons</a>
+      </li>
+    </xpath>
+  </template>
+
+  <!-- Reaches the control panels made with plone.app.registry, those of other add-ons too. -->
+  <template id="weavershowcase.registry-link" inherit="plone.app.registry:controlpanel_layout"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//div[@id='content-core']" position="after">
+      <p id="showcase-registry-link" class="small" i18n:domain="collective.weavershowcase"
+         tal:define="prefix view/form_instance/schema_prefix|nothing" tal:condition="prefix">
+        <a href="${portal_url}/portal_registry?q=${prefix}." i18n:translate="">These settings in the configuration registry</a>
+      </p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.users" inherit="Products.CMFPlone:controlpanel/browser/usergroups_usersoverview.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//input[@name='users.id:records']" position="before">
+      <a class="d-block small" href="mailto:${user/email}" tal:condition="user/email|nothing">${user/email}</a>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.addons" inherit="Products.CMFPlone:quickinstaller"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//metal:main/header" position="inside">
+      <nav class="nav nav-pills mb-3" aria-label="Sections"
+           i18n:domain="collective.weavershowcase" i18n:attributes="aria-label">
+        <a class="nav-link" href="#upgrade-products" i18n:domain="plone" i18n:translate="">Upgrades</a>
+        <a class="nav-link" href="#install-products" i18n:domain="plone" i18n:translate="">Available add-ons</a>
+        <a class="nav-link" href="#activated-products" i18n:domain="plone" i18n:translate="">Activated add-ons</a>
+      </nav>
+    </xpath>
+  </template>
+
+</templates>

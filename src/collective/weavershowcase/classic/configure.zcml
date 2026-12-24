@@ -1,0 +1,62 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="collective.weavershowcase">
+
+  <include package="z3c.jbot" />
+  <include package="plone.app.portlets" />
+
+  <browser:jbot
+      directory="overrides"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      />
+
+  <browser:viewlet
+      name="collective.weavershowcase.notice"
+      manager="plone.app.layout.viewlets.interfaces.IGlobalStatusMessage"
+      class="plone.app.layout.viewlets.common.ViewletBase"
+      template="notice.pt"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      permission="zope2.View"
+      />
+
+  <browser:viewlet
+      name="collective.weavershowcase.top-link"
+      manager="plone.app.layout.viewlets.interfaces.IPortalFooter"
+      class="plone.app.layout.viewlets.common.ViewletBase"
+      template="toplink.pt"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      permission="zope2.View"
+      />
+
+  <plone:portletRenderer
+      portlet="plone.app.portlets.portlets.news.INewsPortlet"
+      template="portlets/news.pt"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      />
+
+  <plone:portletRenderer
+      portlet="plone.app.portlets.portlets.recent.IRecentPortlet"
+      template="portlets/recent.pt"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      />
+
+  <browser:page
+      name="prefs_main_template"
+      for="*"
+      class=".prefsmaintemplate.PrefsMainTemplate"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      permission="plone.app.controlpanel.Overview"
+      />
+
+  <browser:page
+      name="cards_view"
+      for="plone.dexterity.interfaces.IDexterityContainer"
+      class="plone.app.contenttypes.browser.folder.FolderView"
+      template="cards.pt"
+      layer="collective.weavershowcase.interfaces.IClassicLayer"
+      permission="zope2.View"
+      />
+
+</configure>

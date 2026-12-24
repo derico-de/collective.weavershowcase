@@ -1,15 +1,23 @@
-"""WeaverShowcase browser view.
+"""An overview of all changes, with links to where they show."""
 
-Lists the changes of the showcase with the mechanism each one replaces
-"""
 from Products.Five.browser import BrowserView
+
+from collective.weavershowcase.cases import CASES
+from collective.weavershowcase.interfaces import IClassicLayer
 
 
 class WeaverShowcase(BrowserView):
-    """Lists the changes of the showcase with the mechanism each one replaces"""
+    cases = CASES
 
-    # If you need to override the template registered in configure.zcml:
-    # index = ViewPageTemplateFile("weaver_showcase.pt")
+    @property
+    def is_classic(self):
+        return IClassicLayer.providedBy(self.request)
 
-    def __call__(self):
-        return self.index()
+    @property
+    def patch_lines(self):
+        return sum(case.patch_lines for case in self.cases)
+
+    @property
+    def replaced_lines(self):
+        """Return the lines of all classic templates that a patch can replace."""
+        return sum(case.classic_lines for case in self.cases if case.patch_id)

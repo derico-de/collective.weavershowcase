@@ -3,27 +3,14 @@
     xmlns:browser="http://namespaces.zope.org/browser"
     i18n_domain="collective.weavershowcase">
 
+  <!-- Both variants use this viewlet: it has logic, a content type and a manageable place. -->
   <browser:viewlet
-      name="notice"
-      for="*"
-      manager="plone.portaltop"
-      class=".notice.NoticeViewlet"
-      permission="zope2.View"
-      />
-
-  <browser:viewlet
-      name="toplink"
-      for="*"
-      manager="plone.portalfooter"
-      class=".toplink.TopLinkViewlet"
-      permission="zope2.View"
-      />
-
-  <browser:viewlet
-      name="related"
-      for="*"
-      manager="plone.belowcontentbody"
+      name="collective.weavershowcase.related"
+      for="plone.app.contenttypes.interfaces.IDocument"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContentBody"
       class=".related.RelatedViewlet"
+      template="related.pt"
+      layer="collective.weavershowcase.interfaces.IShowcaseLayer"
       permission="zope2.View"
       />
 

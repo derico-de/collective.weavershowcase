@@ -1,0 +1,39 @@
+<templates>
+
+  <!-- Reaches the label of every required field: add forms, edit forms, control panels, login. -->
+  <template id="weavershowcase.required" inherit="plone.app.z3cform:templates/widget.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//span[hasclass('required')]" position="after">
+      <span class="showcase-required small text-muted" i18n:domain="collective.weavershowcase"
+            tal:condition="python:widget.required" i18n:translate="">(required)</span>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.login" inherit="Products.CMFPlone:browser/login/templates/login.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//div[@id='login-form']" position="before">
+      <p id="showcase-login" class="text-muted" i18n:domain="collective.weavershowcase"
+         i18n:translate="">Editors only. You can read this site without logging in.</p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.search" inherit="Products.CMFPlone:browser/templates/search.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//div[hasclass('result-title')]/a" position="after">
+      <span class="showcase-type badge bg-light text-dark" tal:content="item/Type" i18n:translate="">Page</span>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.not-found" inherit="Products.CMFPlone:error_message"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//metal:notfound//h1" position="after">
+      <form id="showcase-search" class="input-group mb-4" role="search" action="${context/portal_url}/@@search"
+            i18n:domain="collective.weavershowcase">
+        <input class="form-control" type="search" name="SearchableText" aria-label="Search this site"
+               i18n:attributes="aria-label" />
+        <button class="btn btn-primary" type="submit" i18n:translate="">Search</button>
+      </form>
+    </xpath>
+  </template>
+
+</templates>

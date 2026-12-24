@@ -5,19 +5,19 @@
 
   <browser:page
       name="weaver-showcase"
-      for="*"
+      for="plone.base.interfaces.INavigationRoot"
       class=".weaver_showcase.WeaverShowcase"
       template="weaver_showcase.pt"
       permission="zope2.View"
-      layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
+      layer="collective.weavershowcase.interfaces.IShowcaseLayer"
       />
 
-  <browser:page
+  <browser:view
       name="showcase-helpers"
       for="*"
       class=".showcase_helpers.ShowcaseHelpers"
       permission="zope2.View"
-      layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer"
+      layer="collective.weavershowcase.interfaces.IShowcaseLayer"
       />
 
 </configure>

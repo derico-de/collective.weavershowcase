@@ -1,0 +1,7 @@
+<p id="showcase-notice"
+   class="alert alert-info"
+   i18n:domain="collective.weavershowcase"
+>
+  <tal:text i18n:translate="">This site shows what an add-on can change in stock Plone.</tal:text>
+  <a href="${view/site_url}/@@weaver-showcase" i18n:translate="">See all changes</a>
+</p>

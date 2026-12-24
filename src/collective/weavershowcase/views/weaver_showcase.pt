@@ -1,27 +1,63 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:tal="http://xml.zope.org/namespaces/tal"
-      xmlns:metal="http://xml.zope.org/namespaces/metal"
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
-      lang="en"
-      metal:use-macro="context/main_template/macros/master"
-      i18n_domain="collective.weavershowcase">
-
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/@@main_template/macros/master"
+      i18n:domain="collective.weavershowcase"
+>
   <body>
+
+    <metal:hero fill-slot="hero_slot">
+      <div id="showcase-hero" class="bg-light p-4 my-3">
+        <p class="lead mb-0"
+           i18n:translate="showcase_hero"
+        >
+          <strong i18n:name="patches">${view/patch_lines}</strong> lines of patches replace
+          <strong i18n:name="copies">${view/replaced_lines}</strong> lines of copied templates.
+        </p>
+      </div>
+    </metal:hero>
+
     <metal:title fill-slot="content-title">
-      <h1 class="documentFirstHeading" tal:content="structure context/@@title">
-        Title
-      </h1>
+      <h1 i18n:translate="">Changes to stock Plone</h1>
     </metal:title>
 
     <metal:description fill-slot="content-description">
-      <p class="documentDescription" tal:content="structure context/@@description">
-        Description
+      <p class="lead" tal:condition="not:view/is_classic" i18n:translate="">
+        Patches of plone.weaver make these changes on this site.
+      </p>
+      <p class="lead" tal:condition="view/is_classic" i18n:translate="">
+        Viewlets and template overrides make these changes on this site.
       </p>
     </metal:description>
 
     <metal:content-core fill-slot="content-core">
-      <h2>WeaverShowcase</h2>
-      <p>Lists the changes of the showcase with the mechanism each one replaces</p>
+      <div class="table-responsive">
+        <table id="showcase-cases" class="table">
+          <thead>
+            <tr>
+              <th scope="col" i18n:translate="">Change</th>
+              <th scope="col" i18n:translate="">Classic mechanism</th>
+              <th scope="col" class="text-end" i18n:translate="">Lines, classic</th>
+              <th scope="col" class="text-end" i18n:translate="">Lines, patch</th>
+              <th scope="col" i18n:translate="">Better choice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr tal:repeat="case view/cases">
+              <td>
+                <a href="${portal_url}/${case/see}" i18n:translate="" tal:content="case/title">Change</a>
+                <code class="d-block small text-break" tal:condition="case/patch_id">${case/template}</code>
+              </td>
+              <td tal:content="case/replaces" i18n:translate="">Mechanism</td>
+              <td class="text-end">${case/classic_lines}</td>
+              <td class="text-end"><tal:lines condition="case/patch_id">${case/patch_lines}</tal:lines></td>
+              <td tal:content="case/verdict" i18n:translate="">Patch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </metal:content-core>
+
   </body>
 </html>

@@ -1,0 +1,89 @@
+<templates>
+
+  <!-- The Barceloneta theme drops what is outside of the places it copies. Status messages are one of them. -->
+  <template id="weavershowcase.notice" inherit="Products.CMFPlone:main_template"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//section[@id='global_statusmessage']/tal:message" position="after">
+      <p id="showcase-notice" class="alert alert-info" i18n:domain="collective.weavershowcase">
+        <tal:text i18n:translate="">This site shows what an add-on can change in stock Plone.</tal:text>
+        <a href="${portal_url}/@@weaver-showcase" i18n:translate="">See all changes</a>
+      </p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.top-link" inherit="Products.CMFPlone:main_template"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//footer[@id='portal-footer-wrapper']" position="inside">
+      <p id="showcase-top-link" class="text-center" i18n:domain="collective.weavershowcase">
+        <a href="#visual-portal-wrapper" i18n:translate="">Back to top</a>
+      </p>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.hero-slot" inherit="Products.CMFPlone:main_template"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//article[@id='portal-column-content']/metal:block" position="before">
+      <metal:hero define-slot="hero_slot" />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.logo" inherit="plone.app.layout:viewlets/logo.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//a[@id='portal-logo']" position="inside"><span class="ms-2 fs-5">${view/logo_title}</span></xpath>
+  </template>
+
+  <template id="weavershowcase.advanced-search" inherit="plone.app.layout:viewlets/searchbox.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//div[@id='portal-advanced-search']" position="attributes">
+      <attribute name="class">ms-2 small</attribute>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.breadcrumbs" inherit="plone.app.layout:viewlets/path_bar.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//ol" position="attributes">
+      <attribute name="itemscope">itemscope</attribute>
+      <attribute name="itemtype">https://schema.org/BreadcrumbList</attribute>
+    </xpath>
+    <xpath expr="//ol/li" position="attributes">
+      <attribute name="itemprop">itemListElement</attribute>
+      <attribute name="itemscope">itemscope</attribute>
+      <attribute name="itemtype">https://schema.org/ListItem</attribute>
+    </xpath>
+    <xpath expr="//ol/li" position="inside"><meta itemprop="position" content="1" /></xpath>
+    <xpath expr="//ol/li/a" position="attributes"><attribute name="itemprop">item</attribute></xpath>
+    <xpath expr="//tal:loop/li[1]" position="attributes">
+      <attribute name="itemprop">itemListElement</attribute>
+      <attribute name="itemscope">itemscope</attribute>
+      <attribute name="itemtype">https://schema.org/ListItem</attribute>
+    </xpath>
+    <xpath expr="//tal:loop/li[1]" position="inside"><meta itemprop="position" content="${python:repeat['crumb'].number() + 1}" /></xpath>
+    <xpath expr="//tal:loop/li/a" position="attributes"><attribute name="itemprop">item</attribute></xpath>
+    <xpath expr="//tal:loop/li[2]" position="attributes">
+      <attribute name="itemprop">itemListElement</attribute>
+      <attribute name="itemscope">itemscope</attribute>
+      <attribute name="itemtype">https://schema.org/ListItem</attribute>
+    </xpath>
+    <xpath expr="//tal:loop/li[2]" position="inside"><meta itemprop="position" content="${python:repeat['crumb'].number() + 1}" /></xpath>
+  </template>
+
+  <template id="weavershowcase.reading-time" inherit="plone.app.layout:viewlets/document_byline.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//section[@id='section-byline']" position="inside">
+      <span class="reading-time" i18n:domain="collective.weavershowcase"
+            tal:define="minutes context/@@showcase-helpers/reading_minutes"
+            tal:condition="minutes">
+        &mdash;
+        <tal:text i18n:translate="reading_time"><tal:minutes i18n:name="minutes">${minutes}</tal:minutes> min read</tal:text>
+      </span>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.tags-heading" inherit="plone.app.layout:viewlets/keywords.pt"
+            layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
+    <xpath expr="//header[@i18n:translate='section_keywords_heading']" position="attributes">
+      <attribute name="class">card-title section-heading h5</attribute>
+    </xpath>
+  </template>
+
+</templates>

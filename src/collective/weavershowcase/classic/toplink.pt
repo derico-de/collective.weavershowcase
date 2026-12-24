@@ -1,0 +1,6 @@
+<p id="showcase-top-link"
+   class="text-center"
+   i18n:domain="collective.weavershowcase"
+>
+  <a href="#visual-portal-wrapper" i18n:translate="">Back to top</a>
+</p>

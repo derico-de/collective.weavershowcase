@@ -3,5 +3,13 @@
 from zope.publisher.interfaces.browser import IDefaultBrowserLayer
 
 
-class ICollectiveWeavershowcaseLayer(IDefaultBrowserLayer):
-    """Marker interface that defines a browser layer."""
+class IShowcaseLayer(IDefaultBrowserLayer):
+    """Sites that show the changes, whichever way they are made."""
+
+
+class ICollectiveWeavershowcaseLayer(IShowcaseLayer):
+    """Sites where the changes are made with plone.weaver patches."""
+
+
+class IClassicLayer(IShowcaseLayer):
+    """Sites where viewlets and template overrides make the same changes."""

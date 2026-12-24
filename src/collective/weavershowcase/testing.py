@@ -1,54 +1,38 @@
-"""Testing setup for collective.weavershowcase."""
+"""Test layers: a site with demo content that can switch between the variants."""
+
 import os
 
-import plone.app.theming
-import plone.restapi
+import plone.weaver
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
+from plone.app.testing import login
+from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
-from plone.app.testing import SITE_OWNER_PASSWORD
-from plone.testing.zope import WSGI_SERVER_FIXTURE
+from z3c.jbot.patches import registry as jbot_registry
 
 import collective.weavershowcase
+from collective.weavershowcase.demo import create_demo_content
 
 
-class CollectiveWeavershowcaseLayer(PloneSandboxLayer):
-    """Custom testing layer for collective.weavershowcase."""
+class ShowcaseLayer(PloneSandboxLayer):
+    defaultBases = (PLONE_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        """Set up Zope."""
         # Compile .po -> .mo so add-on translations load during tests.
         os.environ.setdefault("zope_i18n_compile_mo_files", "true")
-        self.loadZCML(package=plone.app.theming)
-        self.loadZCML(package=plone.restapi)
         self.loadZCML(package=collective.weavershowcase)
+        self.loadZCML("overrides.zcml", package=plone.weaver)
 
     def setUpPloneSite(self, portal):
-        """Set up Plone site."""
-        self.applyProfile(portal, "collective.weavershowcase:default")
+        login(portal.aq_parent, SITE_OWNER_NAME)
+        create_demo_content(portal)
+
+    def tearDownZope(self, app):
+        # jbot keeps the replaced templates in a module global.
+        jbot_registry.clear()
 
 
-FIXTURE = CollectiveWeavershowcaseLayer()
-
-INTEGRATION_TESTING = IntegrationTesting(
-    bases=(FIXTURE,),
-    name="CollectiveWeavershowcaseLayer:IntegrationTesting",
-)
-
-FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(FIXTURE,),
-    name="CollectiveWeavershowcaseLayer:FunctionalTesting",
-)
-
-ACCEPTANCE_TESTING = FunctionalTesting(
-    bases=(FIXTURE, WSGI_SERVER_FIXTURE),
-    name="CollectiveWeavershowcaseLayer:AcceptanceTesting",
-)
-
-
-# Test credentials
-TEST_USER_ID = "testuser"
-TEST_USER_NAME = "testuser"
-SITE_OWNER_NAME = SITE_OWNER_NAME
-SITE_OWNER_PASSWORD = SITE_OWNER_PASSWORD
+FIXTURE = ShowcaseLayer()
+INTEGRATION_TESTING = IntegrationTesting(bases=(FIXTURE,), name="Showcase:Integration")
+FUNCTIONAL_TESTING = FunctionalTesting(bases=(FIXTURE,), name="Showcase:Functional")
