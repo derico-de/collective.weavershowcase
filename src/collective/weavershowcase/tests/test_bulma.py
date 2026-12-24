@@ -124,6 +124,7 @@ def test_the_toolbar_keeps_bootstrap(install, open_page):
     [
         ("garden/basil", False, "nav#portal-breadcrumbs.breadcrumb"),
         ("garden/basil", False, "nav.breadcrumb li.is-active > a"),
+        ("garden/basil", False, "ul#portal-globalnav.pat-navigationmarker"),
         ("garden/basil", False, "h1.title"),
         ("garden/basil", False, "#parent-fieldname-text.content"),
         ("garden/basil", False, "#portal-globalnav > li.has-dropdown > a.navbar-link"),

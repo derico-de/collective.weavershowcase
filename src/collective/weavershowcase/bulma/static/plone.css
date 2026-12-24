@@ -1,6 +1,9 @@
 /* The page frame, which the theme supplies otherwise. */
 :root { --frame-edge: max(1.5rem, calc((100vw - 76rem) / 2)); }
 
+/* The colours that the toolbar takes from the main stylesheet of Barceloneta. */
+:root { --bs-dark: #212529; --bs-white: #fff; --bs-primary: #007bb1; --bs-warning: #ffc107; }
+
 #portal-header, #viewlet-above-content, #portal-column-content { padding-inline: var(--frame-edge); }
 #portal-mainnavigation { padding-inline: calc(var(--frame-edge) - 0.75rem); }
 #portal-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1rem; }
@@ -8,7 +11,13 @@
 #portal-footer-wrapper { margin-top: 3rem; padding-inline: var(--frame-edge); }
 #global_statusmessage { padding-inline: var(--frame-edge); }
 #portal-globalnav > li { display: flex; align-items: center; }
+#viewlet-above-content .container { max-width: none; }
 .hiddenStructure { display: none; }
+
+/* What Barceloneta marks in its stylesheet. The browser adds .inPath and .current to the navigation. */
+#portal-globalnav > li.inPath, #portal-globalnav > li.current { background: rgb(0 0 0 / 12%); }
+.navTreeCurrentItem, .navTreeCurrentNode > a { font-weight: 700; }
+label .required::after, label.required::after { content: "•"; margin-left: 0.3rem; color: #cc0f35; }
 
 @media (min-width: 1024px) {
   body.col-one, body.col-two { display: grid; grid-template-columns: var(--frame-edge) 17rem minmax(0, 1fr) 17rem var(--frame-edge); }

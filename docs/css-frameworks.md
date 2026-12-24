@@ -48,6 +48,11 @@ These things need a patch or CSS:
 | `.row` stretches every child | `.columns` needs `.column` on each child | CSS |
 | A menu opens with `.show`, set by JavaScript | A menu opens with `.is-active` on its parent | CSS |
 
+Barceloneta is Bootstrap too, so the example turns the theme off. What the theme
+did besides has to come from somewhere else: the columns of the page, the marker
+of required fields, and the class `pat-navigationmarker`, which marks the
+current item in the navigation.
+
 ## What patches do not reach
 
 - **Classes from Python.** Form widgets, buttons and status messages get their
@@ -74,7 +79,9 @@ request.
 | Text of editors | No | Yes |
 | Other structure | Yes | Would need XSLT or Python |
 | Only some templates | Yes | By selector, on every page |
-| Cost | Once per template and process | For every request |
+| Cost for a visitor page | None that can be measured | 1 to 3 ms |
+| Cost for a control panel | About 45 ms | 1 to 3 ms |
+| Cost once per process | 0.9 s at startup, 5 s spread over the first use of 158 templates | None |
 
 - To change **a part of Plone**, or where the structure differs, use patches.
 - To rename **everywhere**, use the transform.
@@ -82,6 +89,11 @@ request.
 
 If only the look should change, and not the markup, compile a stylesheet with
 the selectors of Bootstrap and the look you want. Then nothing has to be renamed.
+
+All numbers are in [`RESULTS-BULMA.md`](../benchmarks/RESULTS-BULMA.md).
+Control panels are slow with patches because Plone makes a new template object
+for `prefs_main_template` in every request, and `plone.weaver` weaves it again
+each time.
 
 ## Try it
 

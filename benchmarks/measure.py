@@ -5,6 +5,7 @@ because the template engine and z3c.jbot cannot be exchanged in a running Zope.
 """
 
 import argparse
+import gc
 import json
 import logging
 from base64 import b64encode
@@ -177,6 +178,10 @@ def measure(variants, rounds):
                     # The first round fills the caches.
                     if current:
                         seconds[variant][name].append(elapsed)
+        if not current:
+            # Otherwise a collection of the whole heap hits one page or another at random.
+            gc.collect()
+            gc.freeze()
     return {
         variant: {name: round(median(values) * 1000, 2) for name, values in pages.items()}
         for variant, pages in seconds.items()

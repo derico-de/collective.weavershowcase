@@ -14,6 +14,14 @@
     </xpath>
   </template>
 
+  <!-- The theme starts this pattern. It marks the current item. -->
+  <template id="weavershowcase.bulma.structure.sections" inherit="plone.app.layout:viewlets/sections.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//ul[@id='portal-globalnav']" position="attributes">
+      <attribute name="class" add="pat-navigationmarker" separator=" " />
+    </xpath>
+  </template>
+
   <template id="weavershowcase.bulma.structure.breadcrumbs" inherit="plone.app.layout:viewlets/path_bar.pt"
             layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
     <xpath expr="//nav[@id='portal-breadcrumbs']" position="attributes">
