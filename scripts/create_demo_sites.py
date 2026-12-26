@@ -10,15 +10,17 @@ from zope.globalrequest import setRequest
 from collective.weavershowcase.demo import create_demo_content
 
 
+# Change this where the Manager of the Zope root has another name.
+MANAGER = "admin"
 PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic", "Bulma": "bulma"}
 
 app = makerequest(app)  # noqa: F821
+manager = app.acl_users.getUserById(MANAGER)
+if manager is None:
+    raise SystemExit(f"The Zope root has no user {MANAGER}. Create it with addzopeuser.")
 app.REQUEST["PARENTS"] = [app]
 setRequest(app.REQUEST)
-# A fresh checkout has no user, because git ignores the file inituser.
-if not app.acl_users.getUserById("admin"):
-    app.acl_users._doAddUser("admin", "admin", ["Manager"], [])
-newSecurityManager(None, app.acl_users.getUserById("admin").__of__(app.acl_users))
+newSecurityManager(None, manager.__of__(app.acl_users))
 for site_id, profile in PROFILES.items():
     if site_id in app.objectIds():
         print(f"{site_id} exists already")

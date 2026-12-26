@@ -35,9 +35,13 @@ mechanism, and to measure what patches cost. It is not meant for a real site.
 
 ```sh
 uv sync --extra test
+mkdir -p var/instance/var
+uv run addzopeuser -c var/instance/etc/zope.conf admin <password>
 uv run invoke demo
 uv run invoke start
 ```
+
+Skip `addzopeuser` if the instance already has a user `admin`.
 
 `invoke demo` creates four sites with the same content:
 
@@ -48,8 +52,9 @@ uv run invoke start
 | <http://localhost:8080/Classic> | with viewlets and template overrides |
 | <http://localhost:8080/Bulma> | with the CSS framework Bulma |
 
-Log in as `admin` with the password `admin`, or with your own if the instance
-already has a user of that name.
+The script creates the sites as the user `admin` and stops if there is none. If
+your Manager has another name, change `MANAGER` in
+[`scripts/create_demo_sites.py`](scripts/create_demo_sites.py).
 
 On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
 The other two variants are hidden there. Their profiles are
