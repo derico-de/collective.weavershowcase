@@ -87,18 +87,13 @@ def bulma_report(folder):
         "# Benchmark results for Bulma",
         "Made by `uv run invoke benchmark-bulma`. Do not edit.",
         "## CPU time per request, median in ms",
-        "Only stock Plone has the Diazo theme here. Compare the last two rows with the second.",
+        "Only stock Plone has the Diazo theme here. Compare the last row with the second.",
         table(
             ["Setup", *pages],
             [
                 [variant, *(f"{ms:.0f}" for ms in times.values())]
                 for variant, times in bulma["pages"].items()
             ],
-        ),
-        "## Classes of Bootstrap that are left in the page",
-        table(
-            ["Setup", *pages],
-            [[variant, *left.values()] for variant, left in bulma["left"].items()],
         ),
         "## Work of plone.weaver in a request after the first one, in ms",
         table(
@@ -115,7 +110,10 @@ def bulma_report(folder):
         table(
             ["Step", "ms"],
             [
-                [f"Make {bulma['patches']} patches at startup", bulma["startup_ms"]],
+                [
+                    f"Check {bulma['patches']} patches, {bulma['changes']} changes, at startup",
+                    bulma["startup_ms"],
+                ],
                 [
                     f"Weave and compile {bulma['first_use']['templates']} templates on first use",
                     f"{bulma['first_use']['ms']:.0f}",

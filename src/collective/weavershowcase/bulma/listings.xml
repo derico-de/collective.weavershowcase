@@ -1,0 +1,63 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <!-- One patch has all changes of a template, because each request looks through the patches, not through their xpaths. -->
+
+  <template id="weavershowcase.bulma.listing" inherit="plone.app.contenttypes:listing"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//metal:block[@metal:define-slot='entry']/article" position="attributes"><attribute name="class" add="columns" /></xpath>
+    <xpath expr="//div[@metal:define-macro='listitem']" position="attributes"><attribute name="class" add="column" /></xpath>
+    <xpath expr="//article/div[hasclass('col-3')]" position="attributes"><attribute name="class" add="column is-3" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.summary" inherit="plone.app.contenttypes:listing_summary"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//article" position="attributes"><attribute name="class" add="columns" /></xpath>
+    <xpath expr="//article/div[hasclass('col')]" position="attributes"><attribute name="class" add="column" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.tabular" inherit="plone.app.contenttypes:listing_tabular"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('table-responsive')]" position="attributes"><attribute name="class" add="table-container" /></xpath>
+    <xpath expr="//table" position="attributes"><attribute name="class" add="is-fullwidth is-striped" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.album" inherit="plone.app.contenttypes:listing_album"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('row')]" position="attributes"><attribute name="class" add="columns is-multiline" /></xpath>
+    <xpath expr="//tal:images/div" position="attributes"><attribute name="class" add="column" /></xpath>
+    <xpath expr="//tal:images//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+    <xpath expr="//tal:images//h5" position="attributes"><attribute name="class" add="title is-5" /></xpath>
+    <xpath expr="//tal:albums/div" position="attributes"><attribute name="class" add="column" /></xpath>
+    <xpath expr="//tal:albums//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+    <xpath expr="//tal:albums//h5" position="attributes"><attribute name="class" add="title is-5" /></xpath>
+  </template>
+
+  <!-- Bulma marks the current page on the link, not on the li. -->
+  <template id="weavershowcase.bulma.batch" inherit="plone.batching:batchnavigation"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//nav" position="attributes"><attribute name="class">pagination is-centered</attribute></xpath>
+    <xpath expr="//nav/ul" position="attributes"><attribute name="class">pagination-list</attribute></xpath>
+    <xpath expr="//li[hasclass('previous')]/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+    <xpath expr="//li[hasclass('first')]/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+    <xpath expr="//li[@tal:repeat='pagenumber batch/previous_pages']/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+    <xpath expr="//li[@aria-current='page']/span[1]" position="attributes"><attribute name="class" add="pagination-link is-current" /></xpath>
+    <xpath expr="//li[@tal:repeat='pagenumber batch/next_pages']/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+    <xpath expr="//li[@tal:condition='batch/before_last_page_not_in_navlist']/span" position="attributes"><attribute name="class" add="pagination-ellipsis" /></xpath>
+    <xpath expr="//li[hasclass('last')]/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+    <xpath expr="//li[hasclass('next')]/a" position="attributes"><attribute name="class" add="pagination-link" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.search" inherit="Products.CMFPlone:browser/templates/search.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('input-group')]" position="attributes"><attribute name="class" add="field has-addons" /></xpath>
+    <xpath expr="//input[@name='SearchableText']" position="attributes"><attribute name="class" add="input" /></xpath>
+    <xpath expr="//input[@type='submit']" position="attributes"><attribute name="class" add="button is-primary" /></xpath>
+    <xpath expr="//span[@id='search-results-number']" position="attributes"><attribute name="class" add="tag" /></xpath>
+    <xpath expr="//div[@i18n:translate='description_no_results_found']" position="attributes"><attribute name="class" add="notification is-info is-light" /></xpath>
+    <xpath expr="//ol[hasclass('searchResults')]" position="attributes"><attribute name="class" add="panel" /></xpath>
+    <xpath expr="//ol[hasclass('searchResults')]//li[hasclass('list-group-item')]" position="attributes"><attribute name="class" add="panel-block" /></xpath>
+  </template>
+
+</templates>

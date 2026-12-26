@@ -1,0 +1,130 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <template id="weavershowcase.bulma.frame" inherit="Products.CMFPlone:main_template"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[@id='portal-mainnavigation']" position="attributes">
+      <attribute name="class">navbar is-primary mb-5</attribute>
+    </xpath>
+    <xpath expr="//metal:title/h1" position="replace"><h1 class="title is-2">${context/Title}</h1></xpath>
+    <xpath expr="//footer[@id='portal-footer-wrapper']" position="attributes">
+      <attribute name="class">footer</attribute>
+    </xpath>
+  </template>
+
+  <!-- The theme starts pat-navigationmarker, which marks the current item. This site has no theme. -->
+  <template id="weavershowcase.bulma.sections" inherit="plone.app.layout:viewlets/sections.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//ul[@id='portal-globalnav']" position="attributes"><attribute name="class" add="navbar-start pat-navigationmarker" /></xpath>
+    <xpath expr="//button" position="attributes"><attribute name="class" add="navbar-burger" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.searchbox" inherit="plone.app.layout:viewlets/searchbox.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//input[@id='searchGadget']" position="attributes"><attribute name="class" add="input" /></xpath>
+    <xpath expr="//button" position="attributes"><attribute name="class" add="button is-light" /></xpath>
+  </template>
+
+  <!-- Bulma has the class on the nav, and the last entry needs a link. -->
+  <template id="weavershowcase.bulma.breadcrumbs" inherit="plone.app.layout:viewlets/path_bar.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//nav[@id='portal-breadcrumbs']" position="attributes">
+      <attribute name="class">breadcrumb</attribute>
+    </xpath>
+    <xpath expr="//ol" position="attributes"><attribute name="class" /></xpath>
+    <xpath expr="//tal:loop/li[@aria-current]" position="replace">
+      <li class="is-active" tal:condition="repeat/crumb/end"><a aria-current="page">${python:crumb['Title']}</a></li>
+    </xpath>
+  </template>
+
+  <!-- Python sets alert-info, alert-danger and so on. Bulma has the same words with another prefix. -->
+  <template id="weavershowcase.bulma.message" inherit="plone.app.layout:viewlets/globalstatusmessage.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[@role='alert']" position="attributes">
+      <attribute name="class">portalMessage notification is-light ${python:display_info['cssclass'].replace('alert-', 'is-')}</attribute>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.description" inherit="Products.CMFPlone:browser/templates/description.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//p" position="attributes"><attribute name="class" add="subtitle" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.text" inherit="plone.app.contenttypes:document"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[@id='parent-fieldname-text']" position="attributes"><attribute name="class" add="content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.byline" inherit="plone.app.layout:viewlets/document_byline.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//a[hasclass('badge')]" position="attributes"><attribute name="class" add="tag is-rounded" /></xpath>
+    <xpath expr="//span[hasclass('badge')]" position="attributes"><attribute name="class" add="tag is-rounded" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.contributors" inherit="plone.app.layout:viewlets/document_contributors.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//a[hasclass('badge')]" position="attributes"><attribute name="class" add="tag is-rounded" /></xpath>
+    <xpath expr="//span[hasclass('badge')]" position="attributes"><attribute name="class" add="tag is-rounded" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.tags" inherit="plone.app.layout:viewlets/keywords.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//a" position="attributes"><attribute name="class" add="button is-small is-primary is-outlined" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.next-previous" inherit="plone.app.layout:nextprevious/nextprevious.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//a[hasclass('previous')]" position="attributes"><attribute name="class" add="button is-small is-outlined" /></xpath>
+    <xpath expr="//a[hasclass('next')]" position="attributes"><attribute name="class" add="button is-small is-outlined" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.default-page" inherit="plone.app.layout:viewlets/default_page_warning.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[@role='alert']" position="attributes"><attribute name="class" add="notification is-info is-light" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.locking" inherit="plone.app.layout:viewlets/locking.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('portalMessage')]" position="attributes"><attribute name="class" add="notification is-info is-light" /></xpath>
+  </template>
+
+  <!-- A class in tal:attributes wins over the class attribute, so the patch changes that one. -->
+  <template id="weavershowcase.bulma.portlet-navigation" inherit="plone.app.portlets:portlets/navigation.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-header')]" position="attributes">
+      <attribute name="tal:attributes">class python:'card-header-title' if view.hasName() else 'hiddenStructure'</attribute>
+    </xpath>
+    <xpath expr="//nav" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.portlet-news" inherit="plone.app.portlets:portlets/news.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-header')]" position="attributes"><attribute name="class" add="card-header-title" /></xpath>
+    <xpath expr="//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.portlet-recent" inherit="plone.app.portlets:portlets/recent.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-header')]" position="attributes"><attribute name="class" add="card-header-title" /></xpath>
+    <xpath expr="//div[hasclass('card-body')][@tal:define]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+    <xpath expr="//div[hasclass('card-body')][not(@tal:define)]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.portlet-actions" inherit="plone.app.portlets:portlets/actions.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-header')]" position="attributes"><attribute name="class" add="card-header-title" /></xpath>
+    <xpath expr="//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.portlet-footer" inherit="Products.CMFPlone:browser/templates/footer.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.portlet-colophon" inherit="Products.CMFPlone:browser/templates/colophon.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+  </template>
+
+</templates>

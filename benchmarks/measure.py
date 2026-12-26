@@ -41,12 +41,9 @@ from collective.weavershowcase import viewlets
 from collective.weavershowcase import views
 from collective.weavershowcase import woven
 from collective.weavershowcase.demo import create_demo_content
-from collective.weavershowcase.interfaces import IBulmaLayer
 from collective.weavershowcase.interfaces import IBulmaPatchesLayer
-from collective.weavershowcase.interfaces import IBulmaTransformLayer
 from collective.weavershowcase.interfaces import IClassicLayer
 from collective.weavershowcase.interfaces import ICollectiveWeavershowcaseLayer
-from collective.weavershowcase.tests.test_bulma import bootstrap_classes
 
 
 VISITOR_PAGES = {
@@ -321,42 +318,43 @@ def measure_woven(layer, rounds):
 
 
 @contextmanager
-def site_with(layer):
-    """Activate a browser layer, and warm up the site after the change."""
-    if layer:
-        register_layer(layer, "benchmark")
+def bulma_site(patches):
+    """Activate the Bulma example with these patches, and warm up the site after the change."""
+    register_layer(IBulmaPatchesLayer, "benchmark")
+    transaction.commit()
+    try:
+        with registered(patches):
+            request("Page")
+            request("Mail settings")
+            yield
+    finally:
+        unregister_layer("benchmark")
         transaction.commit()
+
+
+@contextmanager
+def stock_site():
+    """Warm up the site after the change from the Bulma example."""
     request("Page")
     request("Mail settings")
-    try:
-        yield
-    finally:
-        if layer:
-            unregister_layer("benchmark")
-            transaction.commit()
+    yield
 
 
 def measure_bulma(layer, rounds):
     ours = [patch for _name, patch in getGlobalSiteManager().getUtilitiesFor(IPatch)]
     variants = {
-        "Stock Plone": lambda: site_with(None),
-        "Bulma, classes of Bootstrap": lambda: site_with(IBulmaLayer),
-        "Renamed by patches": lambda: site_with(IBulmaPatchesLayer),
-        "Renamed in the finished page": lambda: site_with(IBulmaTransformLayer),
+        "Stock Plone": stock_site,
+        "Bulma, no patches": lambda: bulma_site([]),
+        f"Bulma, {len(ours)} patches": lambda: bulma_site(ours),
     }
     result = {
         "pages": measure(variants, rounds),
         "patches": len(ours),
+        "changes": sum(len(patch.operations) for patch in ours),
         "startup_ms": round(layer.startup_seconds * 1000),
         "first_use": first_use(ours),
-        "left": {},
     }
-    for variant, activate in variants.items():
-        with activate():
-            result["left"][variant] = {
-                name: bootstrap_classes(publish(name)[1].decode()).total() for name in PAGES
-            }
-    with site_with(IBulmaPatchesLayer):
+    with bulma_site(ours):
         result["work"] = engine_work()
     return result
 

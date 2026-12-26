@@ -1,0 +1,42 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <!-- Bulma marks the current tab on the li, not on the link. -->
+  <template id="weavershowcase.bulma.tabs" inherit="Products.CMFPlone:prefsmaintemplate"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//metal:override[@metal:fill-slot='main']/div" position="attributes">
+      <attribute name="class">tabs is-overflow-visible mb-5</attribute>
+    </xpath>
+    <xpath expr="//ul[@class][1]/li[1]" position="attributes">
+      <attribute name="class">${python:'is-active' if overview_url in current_url else ''}</attribute>
+    </xpath>
+    <xpath expr="//tal:group/li" position="attributes">
+      <attribute name="class">${python:'is-active' if active == 'active' else ''}</attribute>
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.site-setup" inherit="Products.CMFPlone:controlpanel/browser/overview.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//h1" position="attributes"><attribute name="class" add="title is-2" /></xpath>
+    <xpath expr="//header/p" position="attributes"><attribute name="class" add="subtitle" /></xpath>
+    <xpath expr="//div[@tal:condition='view/python_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/plone_maintenance_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/plone_security_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/version_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/upgrade_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/mailhost_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='view/timezone_warning']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//div[@tal:condition='not:view/pil']" position="attributes"><attribute name="class" add="notification is-warning is-light" /></xpath>
+    <xpath expr="//ul[hasclass('configlets')]" position="attributes"><attribute name="class" add="columns is-multiline" /></xpath>
+    <xpath expr="//ul[hasclass('configlets')]//li" position="attributes"><attribute name="class" add="column is-2" /></xpath>
+    <xpath expr="//ul[hasclass('configlets')]//a" position="attributes"><attribute name="class" add="box" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.panel" inherit="plone.app.registry:controlpanel_layout"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//header/h1" position="attributes"><attribute name="class" add="title is-2" /></xpath>
+    <xpath expr="//header/p" position="attributes"><attribute name="class" add="subtitle" /></xpath>
+  </template>
+
+</templates>
