@@ -1,0 +1,16 @@
+<templates xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <template id="weavershowcase.limits.page" mode="primary" inherit="collective.weavershowcase.tests:limits.pt">
+    <xpath expr="//p[@id='content']" position="inside"><b>added</b></xpath>
+    <xpath expr="//p[@id='replace']" position="inside"><b>added</b></xpath>
+    <xpath expr="//a" position="inside"><b>added</b></xpath>
+  </template>
+
+  <template id="weavershowcase.limits.viewlet-manager" inherit="Products.CMFPlone:main_template"
+            layer="collective.weavershowcase.testing.ILimitsLayer">
+    <xpath expr="//div[@id='portal-header']" position="inside">
+      <div id="my-place" tal:content="structure provider:plone.belowcontentbody" />
+    </xpath>
+  </template>
+
+</templates>

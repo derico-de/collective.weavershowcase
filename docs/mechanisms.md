@@ -112,19 +112,16 @@ Numbers from [benchmarks/RESULTS.md](../benchmarks/RESULTS.md): CPU time of whol
 requests, with the Diazo theme, on a development machine. Differences of a few
 ms are noise.
 
-- **Visitor pages cost the same.** The page with 26 patches takes 67 ms, as in
-  stock Plone, and 69 ms in the classic twin.
-- **Many patches cost little.** Each request looks through all registered
-  patches 31 to 81 times. With 1026 patches this takes 3 to 8 ms, with 26 less
-  than 1 ms.
-- **Control panels cost the same too, with a cache.** Plone makes a new template
-  object for `prefs_main_template` in every request. plone.weaver keeps the woven
-  template, so it does not weave it again (tested). The tables in `RESULTS.md`
-  are from before this cache. They show the site setup 43 ms slower with patches.
-  With the cache, the [Bulma example](../benchmarks/RESULTS-BULMA.md) has no such
-  difference.
-- **Startup takes longer.** Plone checks each patch when it starts: 2.7 seconds
-  for 26 patches, 7.3 seconds for 100 more.
-- **The first request of a template is slower.** Weaving and compiling the 23
-  templates of the showcase takes 1.1 seconds, once per process. 100 patches on
-  `main_template` alone take 0.4 seconds.
+- **Pages cost about the same as with the classic mechanisms.** A page with the 26
+  patches takes 2 to 5 ms more than in stock Plone, which does not have the added
+  content. The classic twin takes 1 to 4 ms more.
+- **The number of patches counts, but little.** Each request looks through all
+  registered patches. With 1000 more it takes up to 5 ms longer.
+- **Control panels cost the same too.** Plone makes a new template object for
+  `prefs_main_template` in every request. plone.weaver keeps the woven template,
+  so it does not weave it again.
+- **Startup takes longer.** Plone checks each patch when it starts: 2.5
+  seconds for the 26 patches.
+- **The first request of a template is slower.** Weaving and compiling happens
+  once per process. The first requests of the seven measured pages take 2.7
+  seconds, in place of 1.9 in stock Plone and 2.4 in the classic twin.

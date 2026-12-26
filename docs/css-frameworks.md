@@ -49,8 +49,8 @@ The names in the last column are the ends of the patch ids.
 ## Many patches that stay fast
 
 The changes are made in the source of a template, before Zope compiles it. After
-the first use, a patched template takes as long as any other. These rules keep
-the rest small:
+the first use, Plone renders it like any other template. What is left for each
+request is to look for the patches. These rules keep the cost small:
 
 1. **One patch per template, with all its changes.** Each request looks through
    the registered patches, but not through their `<xpath>` elements. The patch
@@ -72,12 +72,12 @@ faster restarts, set `CHAMELEON_CACHE` as the README of `plone.weaver` describes
 
 | Cost of 39 patches | |
 |---|---|
-| For each request | 0.4 to 1 ms to look through them |
-| At startup | 2.5 s to check them |
-| First use of each template | 1.1 s in total, once per process |
+| For each request | 1 to 4 ms more than stock Plone without its theme, out of 20 to 85 ms |
+| At startup | 2.4 s to check them |
+| First request of the seven measured pages | 1.2 s more in total, once per process |
 
-All numbers are in [`RESULTS-BULMA.md`](../benchmarks/RESULTS-BULMA.md).
-[`RESULTS.md`](../benchmarks/RESULTS.md) has them for up to 1026 patches.
+All numbers are in [`RESULTS.md`](../benchmarks/RESULTS.md), also for 1000 more
+patches.
 
 ## What the example leaves out
 

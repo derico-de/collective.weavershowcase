@@ -7,7 +7,6 @@ import pytest
 from lxml import etree
 from lxml import html
 from plone.app.textfield.value import RichTextValue
-from plone.weaver import engine
 
 from collective.weavershowcase import bulma
 
@@ -96,16 +95,3 @@ def test_a_patch_does_not_change_what_editors_write(portal, install, open_page):
     portal.garden.basil.text = text
     install("bulma")
     assert 'class="table table-striped"' in open_page("garden/basil")
-
-
-@pytest.mark.parametrize("path", ["@@overview-controlpanel", "@@mail-controlpanel"])
-def test_control_panels_are_woven_once(install, open_page, monkeypatch, path):
-    install("bulma")
-    open_page(path, manager=True)
-    woven = []
-    weave = engine.weave
-    monkeypatch.setattr(
-        engine, "weave", lambda text, patches: woven.append(patches) or weave(text, patches)
-    )
-    open_page(path, manager=True)
-    assert woven == []

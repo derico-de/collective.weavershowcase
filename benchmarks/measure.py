@@ -1,7 +1,7 @@
-"""Measure published requests with one way to change the templates.
+"""Measure one way to change the templates, from outside: loading its ZCML, and requests.
 
 ``invoke benchmark`` runs this once per setup, each in a process of its own,
-because the template engine and z3c.jbot cannot be exchanged in a running Zope.
+because a process keeps its template engine, its patches and its z3c.jbot overrides.
 """
 
 import argparse
@@ -9,7 +9,6 @@ import gc
 import json
 import logging
 from base64 import b64encode
-from contextlib import contextmanager
 from io import BytesIO
 from pathlib import Path
 from statistics import median
@@ -19,19 +18,15 @@ from time import process_time
 import plone.weaver
 import transaction
 from App.config import getConfiguration
+from plone import api
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import login
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
+from plone.app.theming.interfaces import IThemeSettings
 from plone.browserlayer.utils import register_layer
-from plone.browserlayer.utils import unregister_layer
-from plone.weaver import engine
-from plone.weaver import metaconfigure
-from plone.weaver.interfaces import IPatch
-from plone.weaver.patch import read_weave_file
-from Products.Five.browser.pagetemplatefile import getEngine
-from zope.component import getGlobalSiteManager
+from zope.configuration import xmlconfig
 from zope.dottedname.resolve import resolve
 from ZPublisher.WSGIPublisher import publish_module
 
@@ -58,9 +53,16 @@ MANAGER_PAGES = {
     "Mail settings": "@@mail-controlpanel",
 }
 PAGES = VISITOR_PAGES | MANAGER_PAGES
-MANY = (100, 500, 1000)
-CROWD = 100
-CHECKED = 100
+# The packages with the ZCML of each setup, and its browser layer.
+SETUPS = {
+    "stock": ((), None),
+    "classic": ((views, viewlets, classic), IClassicLayer),
+    "woven": ((views, viewlets, woven), ICollectiveWeavershowcaseLayer),
+    "many": ((views, viewlets, woven), ICollectiveWeavershowcaseLayer),
+    "stock-without-theme": ((), None),
+    "bulma": ((bulma,), IBulmaPatchesLayer),
+}
+MANY = 1000
 STOCK_PACKAGES = (
     "Products.CMFPlone",
     "plone.app.content",
@@ -81,30 +83,46 @@ class BenchmarkLayer(PloneSandboxLayer):
         self.setup = setup
 
     def setUpZope(self, app, configurationContext):
-        if self.setup == "stock":
-            return
-        if self.setup == "bulma":
+        packages, _browser_layer = SETUPS[self.setup]
+        if woven in packages or bulma in packages:
             self.loadZCML("overrides.zcml", package=plone.weaver)
-            start = process_time()
-            self.loadZCML(package=bulma)
-            self.startup_seconds = process_time() - start
-            return
-        self.loadZCML(package=views)
-        self.loadZCML(package=viewlets)
-        if self.setup == "classic":
-            self.loadZCML(package=classic)
-            return
-        self.loadZCML("overrides.zcml", package=plone.weaver)
-        self.checks = [0, 0]
-        with (
-            timed(metaconfigure, "check_patch", self.checks),
-            timed(metaconfigure, "warn_about_conflicts", self.checks),
-        ):
-            self.loadZCML(package=woven)
+        start = process_time()
+        for package in packages:
+            self.loadZCML(package=package)
+        self.startup_seconds = process_time() - start
+        if self.setup == "many":
+            load_many_patches(configurationContext)
 
     def setUpPloneSite(self, portal):
         login(portal.aq_parent, SITE_OWNER_NAME)
         create_demo_content(portal)
+        if self.setup == "stock-without-theme":
+            api.portal.set_registry_record("enabled", False, interface=IThemeSettings)
+
+
+def load_many_patches(context):
+    """Load patches that add no output. They take turns with the smallest templates."""
+    templates = []
+    for package in STOCK_PACKAGES:
+        folder = Path(resolve(package).__path__[0])
+        for path in folder.rglob("*.pt"):
+            if "tests" not in path.parts and "<" in path.read_text():
+                templates.append((path.stat().st_size, f"{package}:{path.relative_to(folder)}"))
+    smallest = [name for _size, name in sorted(templates)[:100]]
+    patches = [
+        f'<template id="many.p{number}" inherit="{smallest[number % len(smallest)]}">'
+        '<xpath expr="(//*[not(self::template-source)])[1]" position="before">'
+        f'<tal:many condition="nothing">{number}</tal:many></xpath></template>'
+        for number in range(MANY)
+    ]
+    with TemporaryDirectory() as folder:
+        file = Path(folder) / "many.xml"
+        file.write_text(f"<templates>{''.join(patches)}</templates>")
+        xmlconfig.string(
+            '<configure xmlns:plone="http://namespaces.plone.org/plone">'
+            f'<plone:weave file="{file}" /></configure>',
+            context=context,
+        )
 
 
 def start_zope(setup):
@@ -126,15 +144,11 @@ def start_zope(setup):
         current.testSetUp()
     # Otherwise Zope looks for changes of a template file before it renders it.
     getConfiguration().debug_mode = False
-    return layer, functional
+    return layer
 
 
 def request(name):
     """Publish a page and return the seconds of CPU time it takes."""
-    return publish(name)[0]
-
-
-def publish(name):
     path, _question_mark, query = PAGES[name].partition("?")
     environ = {
         "REQUEST_METHOD": "GET",
@@ -152,237 +166,42 @@ def publish(name):
         environ["HTTP_AUTHORIZATION"] = f"Basic {AUTHORIZATION}"
     status = []
     start = process_time()
-    page = b"".join(
-        publish_module(environ, lambda line, headers, exc_info=None: status.append(line))
-    )
+    b"".join(publish_module(environ, lambda line, headers, exc_info=None: status.append(line)))
     seconds = process_time() - start
     if status != ["200 OK"]:
         raise RuntimeError(f"{name}: {status}")
-    return seconds, page
-
-
-def measure(variants, rounds):
-    """Return the median milliseconds per page for each variant.
-
-    The variants take turns, so what slows down the computer hits all of them.
-    """
-    seconds = {variant: {name: [] for name in PAGES} for variant in variants}
-    for current in range(rounds + 1):
-        for variant, activate in variants.items():
-            with activate():
-                for name in PAGES:
-                    elapsed = request(name)
-                    # The first round fills the caches.
-                    if current:
-                        seconds[variant][name].append(elapsed)
-        if not current:
-            # Otherwise a collection of the whole heap hits one page or another at random.
-            gc.collect()
-            gc.freeze()
-    return {
-        variant: {name: round(median(values) * 1000, 2) for name, values in pages.items()}
-        for variant, pages in seconds.items()
-    }
-
-
-@contextmanager
-def registered(patches):
-    """Register nothing but these patches."""
-    registry = getGlobalSiteManager()
-    before = dict(registry.getUtilitiesFor(IPatch))
-    for name in before:
-        registry.unregisterUtility(provided=IPatch, name=name)
-    for patch in patches:
-        registry.registerUtility(patch, IPatch, name=patch.id)
-    try:
-        yield
-    finally:
-        for patch in patches:
-            registry.unregisterUtility(provided=IPatch, name=patch.id)
-        for name, patch in before.items():
-            registry.registerUtility(patch, IPatch, name=name)
-
-
-def stock_templates():
-    templates = []
-    for package in STOCK_PACKAGES:
-        folder = Path(resolve(package).__path__[0])
-        for path in sorted(folder.rglob("*.pt")):
-            if "tests" not in path.parts and "<" in path.read_text():
-                templates.append(f"{package}:{path.relative_to(folder)}")
-    return templates
-
-
-def many_patches(count, templates):
-    """Return patches that take turns with the templates and add no output."""
-    records = [
-        f'<template id="many.p{number}" inherit="{templates[number % len(templates)]}">'
-        '<xpath expr="(//*[not(self::template-source)])[1]" position="before">'
-        f'<tal:many condition="nothing">{number}</tal:many></xpath></template>'
-        for number in range(count)
-    ]
-    with TemporaryDirectory() as folder:
-        file = Path(folder) / "many.xml"
-        file.write_text(f"<templates>{''.join(records)}</templates>")
-        return read_weave_file(str(file), resolve, metaconfigure.resolve_template)
-
-
-@contextmanager
-def timed(owner, name, totals):
-    """Count the calls of a function and add up the time they take."""
-    original = owner.__dict__[name] if isinstance(owner, type) else getattr(owner, name)
-    function = getattr(original, "__func__", original)
-
-    def wrapper(*args, **kwargs):
-        start = process_time()
-        try:
-            return function(*args, **kwargs)
-        finally:
-            totals[0] += 1
-            totals[1] += process_time() - start
-
-    setattr(owner, name, classmethod(wrapper) if isinstance(original, classmethod) else wrapper)
-    try:
-        yield
-    finally:
-        setattr(owner, name, original)
-
-
-def engine_work():
-    """Return per page how often the engine looks for patches and weaves, once all is warm."""
-    work = {}
-    for name in PAGES:
-        request(name)
-        lookups, weaves = [0, 0], [0, 0]
-        with (
-            timed(engine, "active_patches", lookups),
-            timed(engine, "weave", weaves),
-        ):
-            request(name)
-        work[name] = {
-            "lookups": lookups[0],
-            "lookup_ms": round(lookups[1] * 1000, 2),
-            "weaves": weaves[0],
-            "weave_ms": round(weaves[1] * 1000, 2),
-        }
-    return work
-
-
-def first_use(patches):
-    """Measure how long it takes to weave and compile each patched template once."""
-    names = {(patch.template,) for patch in patches}
-    start = process_time()
-    for name in names:
-        text = Path(engine.template_file(name[0])).read_text()
-        engine.cook_woven(name[0], text, engine.all_patches(name), getEngine(), "text/html")
-    return {"templates": len(names), "ms": round((process_time() - start) * 1000, 1)}
-
-
-def check_seconds(patches):
-    """Return the seconds that Plone takes at startup to check these patches."""
-    start = process_time()
-    for patch in patches:
-        metaconfigure.check_patch(patch)
-    return process_time() - start
-
-
-def measure_woven(layer, rounds):
-    ours = [patch for _name, patch in getGlobalSiteManager().getUtilitiesFor(IPatch)]
-    extra = many_patches(max(MANY), stock_templates())
-    crowd = many_patches(CROWD, ["Products.CMFPlone:main_template"])
-    variants = {"no patches": lambda: registered([])}
-    variants["showcase"] = lambda: registered(ours)
-    for count in MANY:
-        variants[f"showcase and {count} more"] = lambda count=count: registered([
-            *ours,
-            *extra[:count],
-        ])
-    result = {
-        "pages": measure(variants, rounds),
-        "patches": len(ours),
-        "startup_ms": round(layer.checks[1] * 1000),
-        "first_use": first_use(ours),
-        "work": {},
-    }
-    with registered(extra[:CHECKED]):
-        result["more_checks"] = {
-            "patches": CHECKED,
-            "ms": round(check_seconds(extra[:CHECKED]) * 1000),
-        }
-    with registered(crowd):
-        result["crowd"] = {"patches": CROWD, **first_use(crowd)}
-    for variant, activate in variants.items():
-        with activate():
-            result["work"][variant] = engine_work()
-    return result
-
-
-@contextmanager
-def bulma_site(patches):
-    """Activate the Bulma example with these patches, and warm up the site after the change."""
-    register_layer(IBulmaPatchesLayer, "benchmark")
-    transaction.commit()
-    try:
-        with registered(patches):
-            request("Page")
-            request("Mail settings")
-            yield
-    finally:
-        unregister_layer("benchmark")
-        transaction.commit()
-
-
-@contextmanager
-def stock_site():
-    """Warm up the site after the change from the Bulma example."""
-    request("Page")
-    request("Mail settings")
-    yield
-
-
-def measure_bulma(layer, rounds):
-    ours = [patch for _name, patch in getGlobalSiteManager().getUtilitiesFor(IPatch)]
-    variants = {
-        "Stock Plone": stock_site,
-        "Bulma, no patches": lambda: bulma_site([]),
-        f"Bulma, {len(ours)} patches": lambda: bulma_site(ours),
-    }
-    result = {
-        "pages": measure(variants, rounds),
-        "patches": len(ours),
-        "changes": sum(len(patch.operations) for patch in ours),
-        "startup_ms": round(layer.startup_seconds * 1000),
-        "first_use": first_use(ours),
-    }
-    with bulma_site(ours):
-        result["work"] = engine_work()
-    return result
+    return seconds
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("setup", choices=("stock", "classic", "woven", "bulma"))
-    parser.add_argument("--rounds", type=int, default=8)
+    parser.add_argument("setup", choices=SETUPS)
+    parser.add_argument("--rounds", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args()
 
     logging.disable(logging.ERROR)
-    layer, _functional = start_zope(arguments.setup)
-    addon_layer = {"classic": IClassicLayer, "woven": ICollectiveWeavershowcaseLayer}
-    if arguments.setup in addon_layer:
-        register_layer(addon_layer[arguments.setup], "collective.weavershowcase")
+    layer = start_zope(arguments.setup)
+    packages, browser_layer = SETUPS[arguments.setup]
+    if browser_layer:
+        register_layer(browser_layer, "benchmark")
         transaction.commit()
-    if arguments.setup == "woven":
-        result = measure_woven(layer, arguments.rounds)
-    elif arguments.setup == "bulma":
-        result = measure_bulma(layer, arguments.rounds)
-    else:
-
-        @contextmanager
-        def as_it_is():
-            yield
-
-        result = {"pages": measure({arguments.setup: as_it_is}, arguments.rounds)}
+    # The first requests compile the templates.
+    first = sum(request(name) for name in PAGES)
+    # Otherwise a collection of the whole heap hits one page or another at random.
+    gc.collect()
+    gc.freeze()
+    rounds = [{name: request(name) for name in PAGES} for _round in range(arguments.rounds)]
+    result = {
+        "pages": {name: median(times[name] for times in rounds) * 1000 for name in PAGES},
+        "startup": layer.startup_seconds,
+        "first": first,
+        "patches": sum(
+            file.read_text().count("<template id=")
+            for package in packages
+            for file in Path(package.__file__).parent.glob("*.xml")
+        ),
+    }
     arguments.output.write_text(json.dumps(result, indent=2))
 
 

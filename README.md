@@ -22,7 +22,7 @@ mechanism, and to measure what patches cost. It is not meant for a real site.
   [docs/mechanisms.md](docs/mechanisms.md).
 - **Many small patches that stay fast.** Stock Plone with the classes of Bulma in
   place of Bootstrap: [docs/css-frameworks.md](docs/css-frameworks.md).
-- **A benchmark** with up to 1026 patches:
+- **A benchmark** of all variants, and of 1000 more patches:
   [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 ## Requirements
@@ -84,12 +84,11 @@ but `i18ndude` skips the file otherwise and its texts are not translated.
 ```sh
 uv run invoke test        # all tests
 uv run invoke lint        # ruff
-uv run invoke benchmark   # about three minutes, updates benchmarks/RESULTS.md
-uv run invoke benchmark-bulma   # about a minute, updates benchmarks/RESULTS-BULMA.md
+uv run invoke benchmark   # about two minutes, updates benchmarks/RESULTS.md
 ```
 
-The benchmark starts one process each for stock Plone, the classic twin and the
-patches. It measures the CPU time of whole requests.
+The benchmark starts a process for each variant. It measures from outside: the
+CPU time to load the ZCML, and of whole requests.
 
 ## Author
 

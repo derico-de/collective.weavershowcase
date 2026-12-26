@@ -1,0 +1,7 @@
+<div xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+     xmlns:tal="http://xml.zope.org/namespaces/tal"
+     i18n:domain="garden">
+  <p id="content" tal:content="string:mine">old</p>
+  <p id="replace" tal:replace="string:mine">old</p>
+  <a i18n:translate="read_more">Read more</a>
+</div>
