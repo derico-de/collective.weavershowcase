@@ -1,0 +1,81 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <!-- Python sets the classes of a widget, and the template prints them with view/attributes. A class that follows wins. -->
+
+  <template id="weavershowcase.bulma.form" inherit="plone.app.z3cform:templates/macros.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('alert-info')]" position="attributes"><attribute name="class" add="notification is-info is-light" /></xpath>
+    <xpath expr="//div[hasclass('alert-danger')]" position="attributes"><attribute name="class" add="notification is-danger is-light" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.form-title" inherit="plone.app.z3cform:templates/layout.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//h1" position="attributes"><attribute name="class" add="title is-2" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.field" inherit="plone.app.z3cform:templates/widget.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//label" position="attributes"><attribute name="class" add="label" /></xpath>
+    <xpath expr="//b[hasclass('widget-label')]" position="attributes"><attribute name="class" add="label" /></xpath>
+    <xpath expr="//div[hasclass('form-text')]" position="attributes"><attribute name="class" add="help" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-text" inherit="plone.app.z3cform:templates/text_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//input" position="attributes">
+      <attribute name="tal:attributes" add="class string:input ${view/klass}" separator="; " />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-password" inherit="plone.app.z3cform:templates/password_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//input" position="attributes">
+      <attribute name="tal:attributes" add="class string:input ${view/klass}" separator="; " />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-textarea" inherit="plone.app.z3cform:templates/textarea_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//textarea" position="attributes">
+      <attribute name="tal:attributes" add="class string:textarea ${view/klass}" separator="; " />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-textlines" inherit="plone.app.z3cform:templates/textlines_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//textarea" position="attributes">
+      <attribute name="tal:attributes" add="class string:textarea ${view/klass}" separator="; " />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-submit" inherit="plone.app.z3cform:templates/submit_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//button" position="attributes">
+      <attribute name="tal:attributes" add="class python:'button ' + view.klass.replace('btn-', 'is-')" separator="; " />
+    </xpath>
+  </template>
+
+  <!-- Bulma draws the arrow on an element around the select. Stock Plone has one, but leaves it out. -->
+  <template id="weavershowcase.bulma.widget-select" inherit="plone.app.z3cform:templates/select_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="/*/div" position="attributes">
+      <attribute name="class">${python:'select' if view.pattern != 'select2' else ''}</attribute>
+      <attribute name="tal:omit-tag" />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.widget-checkbox" inherit="plone.app.z3cform:templates/singlecheckboxbool_input.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('form-text')]" position="attributes"><attribute name="class" add="help" /></xpath>
+  </template>
+
+  <template id="weavershowcase.bulma.login" inherit="Products.CMFPlone:browser/login/templates/login.pt"
+            layer="collective.weavershowcase.interfaces.IBulmaPatchesLayer">
+    <xpath expr="//div[hasclass('card-body')]" position="attributes"><attribute name="class" add="card-content" /></xpath>
+    <xpath expr="//h1" position="attributes"><attribute name="class" add="title is-5" /></xpath>
+    <xpath expr="//div[hasclass('alert-danger')]" position="attributes"><attribute name="class" add="notification is-danger is-light" /></xpath>
+  </template>
+
+</templates>

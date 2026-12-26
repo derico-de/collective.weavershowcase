@@ -8,5 +8,5 @@
 - Add `invoke demo` and `invoke benchmark`. The demo needs an existing Manager,
   `admin` by default, and creates no user.
 - Add a German translation.
-- Give the stock templates the classes of the CSS framework Bulma, with a class
-  map and patches, and compare that with a transform of the finished page.
+- Give the stock templates the classes of the CSS framework Bulma, and show how
+  many small patches stay fast.

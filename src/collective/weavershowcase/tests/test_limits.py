@@ -1,21 +1,20 @@
 """Where a patch does nothing, or not the same as a viewlet or an override."""
 
 import re
-from pathlib import Path
+from importlib.resources import files
 
 import pytest
+import transaction
 from plone.app.viewletmanager.interfaces import IViewletSettingsStorage
-from plone.weaver.interfaces import IPatch
-from plone.weaver.interfaces import WeaveError
-from plone.weaver.metaconfigure import resolve_template
-from plone.weaver.patch import Operation
-from plone.weaver.patch import read_weave_file
+from plone.browserlayer.utils import register_layer
 from Products.PageTemplates.ZopePageTemplate import ZopePageTemplate
-from zope.component import getGlobalSiteManager
 from zope.component import getSiteManager
 from zope.component import getUtility
-from zope.dottedname.resolve import resolve
+from zope.configuration import xmlconfig
+from zope.configuration.exceptions import ConfigurationError
 from zope.i18n.simpletranslationdomain import SimpleTranslationDomain
+
+from collective.weavershowcase.testing import ILimitsLayer
 
 
 NEW_BADGE = '<span class="badge bg-success">New</span>'
@@ -46,57 +45,50 @@ def test_modal_dialogs_have_a_main_template_of_their_own(install, open_page):
 
 def test_the_main_navigation_is_not_in_a_template(install, open_page):
     install("woven")
-    template, _override = resolve_template("plone.app.layout:viewlets/sections.pt")
-    assert "<li" not in Path(template).read_text()
+    assert "<li" not in (files("plone.app.layout") / "viewlets/sections.pt").read_text()
     navigation = open_page("").split('id="portal-globalnav"')[1].split("</ul>")[0]
     assert "<li" in navigation
 
 
-def test_a_template_made_through_the_web_can_not_be_named(portal):
+def test_a_template_made_through_the_web_can_not_be_named(functional, portal, tmp_path):
     portal.portal_view_customizations._setObject("hello", ZopePageTemplate("hello", "<p>Hello</p>"))
-    with pytest.raises(WeaveError, match="there is no such template"):
-        resolve_template("Products.CMFPlone:portal_view_customizations/hello")
-
-
-@pytest.mark.parametrize("own_content", ["tal:content='string:mine'", "tal:replace='string:mine'"])
-def test_content_added_inside_an_element_with_tal_content_is_lost(portal, own_content):
-    template = f"<div><p {own_content}>old</p></div>"
-    patched = Operation("//p", "inside", payload="<b>added</b>").apply(template, "my.patch")
-    assert "<b>added</b>" in patched
-    html = ZopePageTemplate("page", patched).__of__(portal)()
-    assert "mine" in html
-    assert "added" not in html
-
-
-def test_content_added_inside_a_translated_element_is_lost_in_the_translation(portal):
-    template = "<a i18n:domain='garden' i18n:translate='read_more'>Read more</a>"
-    patched = Operation("//a", "inside", payload="<b>added</b>").apply(template, "my.patch")
-    page = ZopePageTemplate("page", patched).__of__(portal)
-    assert page() == "<a>Read more<b>added</b></a>"
-    domain = SimpleTranslationDomain("garden", {("en", "read_more"): "Keep reading"})
-    getSiteManager().registerUtility(domain, name="garden")
-    assert page() == "<a>Keep reading</a>"
-
-
-def test_a_patch_can_add_a_viewlet_manager_to_a_new_place(install, open_page, tmp_path):
     file = tmp_path / "weave.xml"
     file.write_text("""
 <templates>
-  <template id="my.place" inherit="Products.CMFPlone:main_template">
-    <xpath expr="//div[@id='portal-header']" position="inside">
-      <div id="my-place" tal:content="structure provider:plone.belowcontentbody" />
-    </xpath>
+  <template id="my.hello" inherit="Products.CMFPlone:portal_view_customizations/hello">
+    <xpath expr="//p" position="replace" />
   </template>
 </templates>
 """)
+    zcml = f"""
+<configure xmlns:plone="http://namespaces.plone.org/plone">
+  <plone:weave file="{file}" />
+</configure>
+"""
+    with pytest.raises(ConfigurationError, match="there is no such template"):
+        xmlconfig.string(zcml, context=functional["configurationContext"])
+
+
+def test_content_added_inside_an_element_with_tal_content_or_tal_replace_is_lost(portal):
+    before_the_link = portal.unrestrictedTraverse("@@limits")().split("<a")[0]
+    assert before_the_link.count("mine") == 2
+    assert "added" not in before_the_link
+
+
+def test_content_added_inside_a_translated_element_is_lost_in_the_translation(portal):
+    page = portal.unrestrictedTraverse("@@limits")
+    assert "<a>Read more<b>added</b></a>" in page()
+    domain = SimpleTranslationDomain("garden", {("en", "read_more"): "Keep reading"})
+    getSiteManager().registerUtility(domain, name="garden")
+    assert "<a>Keep reading</a>" in page()
+
+
+def test_a_patch_can_add_a_viewlet_manager_to_a_new_place(install, open_page):
     install("woven")
     before = open_page("garden/basil").count('id="showcase-related"')
-    for patch in read_weave_file(str(file), resolve, resolve_template):
-        getGlobalSiteManager().registerUtility(patch, IPatch, name=patch.id)
-    try:
-        page = open_page("garden/basil")
-    finally:
-        getGlobalSiteManager().unregisterUtility(provided=IPatch, name="my.place")
+    register_layer(ILimitsLayer, "collective.weavershowcase.limits")
+    transaction.commit()
+    page = open_page("garden/basil")
     assert page.count('id="showcase-related"') == before + 1
     assert 'id="showcase-related"' in page.split('id="my-place"')[1].split("<main")[0]
 

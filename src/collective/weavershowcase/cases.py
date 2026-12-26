@@ -4,13 +4,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from plone.weaver.interfaces import IPatch
-from zope.component import getUtility
-
 from collective.weavershowcase.i18n import _
 
 
 HERE = Path(__file__).parent
+WEAVE_SOURCE = "".join(file.read_text() for file in sorted((HERE / "woven").glob("*.xml")))
 
 OVERRIDE = _("Template override (z3c.jbot)")
 MARKUP_VIEWLET = _("Viewlet without logic")
@@ -36,27 +34,31 @@ class Case:
     classic_file: str = ""
 
     @property
-    def template(self):
+    def patch(self):
+        """Return the ``<template>`` element as it is in the weave file."""
         if not self.patch_id:
             return ""
-        return self._patch.override_name or self._patch.template
+        return re.search(rf'<template id="{self.patch_id}".*?</template>', WEAVE_SOURCE, re.S)[0]
 
     @property
-    def _patch(self):
-        return getUtility(IPatch, name=self.patch_id)
+    def template(self):
+        return re.search(r'inherit="([^"]+)"', self.patch)[1]
 
     @property
     def patch_lines(self):
-        if not self.patch_id:
-            return 0
-        source = Path(self._patch.file).read_text()
-        start = source.index(f'<template id="{self.patch_id}"')
-        return len(re.split(r"\n", source[start : source.index("</template>", start)]))
+        return len(self.patch.splitlines())
 
     @property
     def classic_lines(self):
-        path = self.classic_file or f"classic/overrides/{self._patch.override_name}"
-        return len((HERE / path).read_text().splitlines())
+        file = HERE / self.classic_file if self.classic_file else self._override()
+        return len(file.read_text().splitlines())
+
+    def _override(self):
+        """``plone.app.layout:viewlets/logo.pt`` is in ``plone.app.layout.viewlets.logo.pt``."""
+        package, _colon, name = self.template.partition(":")
+        name = name.removesuffix(".pt").replace("/", ".")
+        [file] = (HERE / "classic/overrides").glob(f"{package}.*{name}.pt")
+        return file
 
 
 CASES = (

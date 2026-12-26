@@ -10,9 +10,15 @@ from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
 from z3c.jbot.patches import registry as jbot_registry
+from zope.publisher.interfaces.browser import IDefaultBrowserLayer
 
 import collective.weavershowcase
+import collective.weavershowcase.tests
 from collective.weavershowcase.demo import create_demo_content
+
+
+class ILimitsLayer(IDefaultBrowserLayer):
+    """Sites with the patch of ``tests/limits.xml``."""
 
 
 class ShowcaseLayer(PloneSandboxLayer):
@@ -22,7 +28,9 @@ class ShowcaseLayer(PloneSandboxLayer):
         # Compile .po -> .mo so add-on translations load during tests.
         os.environ.setdefault("zope_i18n_compile_mo_files", "true")
         self.loadZCML(package=collective.weavershowcase)
+        # Plone loads this file by itself, but not in tests.
         self.loadZCML("overrides.zcml", package=plone.weaver)
+        self.loadZCML("limits.zcml", package=collective.weavershowcase.tests)
 
     def setUpPloneSite(self, portal):
         login(portal.aq_parent, SITE_OWNER_NAME)

@@ -1,15 +1,16 @@
 """The overview page, the viewlet, the helpers and the profiles."""
 
+import re
+
 import pytest
 from DateTime import DateTime
 from plone.app.textfield.value import RichTextValue
 from plone.browserlayer.utils import registered_layers
-from plone.weaver.interfaces import IPatch
-from zope.component import getUtilitiesFor
 
 from collective.weavershowcase.cases import CASES
 from collective.weavershowcase.cases import MARKUP_VIEWLET
 from collective.weavershowcase.cases import PATCH
+from collective.weavershowcase.cases import WEAVE_SOURCE
 from collective.weavershowcase.interfaces import IBulmaPatchesLayer
 from collective.weavershowcase.interfaces import IClassicLayer
 from collective.weavershowcase.interfaces import ICollectiveWeavershowcaseLayer
@@ -17,16 +18,8 @@ from collective.weavershowcase.views.showcase_helpers import ShowcaseHelpers
 
 
 class TestCases:
-    @pytest.fixture(autouse=True)
-    def _site(self, integration):
-        pass
-
     def test_every_patch_is_listed(self):
-        patches = {
-            name
-            for name, _patch in getUtilitiesFor(IPatch)
-            if not name.startswith("weavershowcase.bulma.")
-        }
+        patches = set(re.findall(r'<template id="([^"]+)"', WEAVE_SOURCE))
         assert {case.patch_id for case in CASES if case.patch_id} == patches
 
     @pytest.mark.parametrize("case", CASES, ids=lambda case: case.title)
