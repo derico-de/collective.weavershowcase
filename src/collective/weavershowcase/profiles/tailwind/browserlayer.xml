@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layers>
+  <layer
+      name="collective.weavershowcase.bulma"
+      remove="True"
+      />
+  <layer
+      name="collective.weavershowcase"
+      remove="True"
+      />
+  <layer
+      name="collective.weavershowcase.classic"
+      remove="True"
+      />
+  <layer
+      name="collective.weavershowcase.tailwind"
+      interface="collective.weavershowcase.interfaces.ITailwindLayer"
+      />
+</layers>

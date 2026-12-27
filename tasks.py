@@ -116,11 +116,18 @@ print("Created site: SITE_ID")
 
 @task
 def demo(c, instance="instance"):
-    """Create the sites Stock, Woven, Classic and Bulma with the same demo content."""
+    """Create the sites Stock, Woven, Classic, Bulma and Tailwind with the same demo content."""
     Path(f"var/{instance}/var").mkdir(exist_ok=True)
     c.run(
         f"uv run --no-sync zconsole run var/{instance}/etc/zope.conf scripts/create_demo_sites.py"
     )
+
+
+@task
+def tailwind(c):
+    """Build the stylesheet of the Tailwind example from the classes in its patches."""
+    c.run("pnpm install --frozen-lockfile")
+    c.run("pnpm build")
 
 
 @task

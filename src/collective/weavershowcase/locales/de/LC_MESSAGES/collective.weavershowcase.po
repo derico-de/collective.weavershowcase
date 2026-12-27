@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.weavershowcase\n"
-"POT-Creation-Date: 2026-12-24 21:53+0000\n"
+"POT-Creation-Date: 2026-12-27 12:23+0000\n"
 "PO-Revision-Date: 2026-12-24\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -24,7 +24,7 @@ msgstr "(Pflichtfeld)"
 msgid "Back to top"
 msgstr "Nach oben"
 
-#: collective/weavershowcase/cases.py:124
+#: collective/weavershowcase/cases.py:126
 msgid "Badge in the portlet with recent changes"
 msgstr "Kennzeichen im Portlet mit den letzten Änderungen"
 
@@ -32,7 +32,7 @@ msgstr "Kennzeichen im Portlet mit den letzten Änderungen"
 msgid "Better choice"
 msgstr "Bessere Wahl"
 
-#: collective/weavershowcase/cases.py:83
+#: collective/weavershowcase/cases.py:85
 msgid "Breadcrumbs with schema.org data"
 msgstr "Brotkrumen mit Daten nach schema.org"
 
@@ -53,31 +53,31 @@ msgstr "Änderungen am Standard-Plone"
 msgid "Classic mechanism"
 msgstr "Klassischer Mechanismus"
 
-#: collective/weavershowcase/cases.py:104
+#: collective/weavershowcase/cases.py:106
 msgid "Column with the tags"
 msgstr "Spalte mit den Schlagwörtern"
 
-#: collective/weavershowcase/cases.py:167
+#: collective/weavershowcase/cases.py:169
 msgid "Content type in the search results"
 msgstr "Inhaltstyp in den Suchergebnissen"
 
-#: collective/weavershowcase/cases.py:99
+#: collective/weavershowcase/cases.py:101
 msgid "Count, tags and a badge for new items"
 msgstr "Anzahl, Schlagwörter und Kennzeichen für neue Einträge"
 
-#: collective/weavershowcase/cases.py:105
+#: collective/weavershowcase/cases.py:107
 msgid "Date below each picture"
 msgstr "Datum unter jedem Bild"
 
-#: collective/weavershowcase/cases.py:103
+#: collective/weavershowcase/cases.py:105
 msgid "Described “Read more” links"
 msgstr "Beschriebene „Weiterlesen“-Links"
 
-#: collective/weavershowcase/cases.py:116
+#: collective/weavershowcase/cases.py:118
 msgid "Description in the news portlet"
 msgstr "Beschreibung im Nachrichten-Portlet"
 
-#: collective/weavershowcase/cases.py:155
+#: collective/weavershowcase/cases.py:157
 msgid "E-mail addresses in the user list"
 msgstr "E-Mail-Adressen in der Benutzerliste"
 
@@ -86,7 +86,7 @@ msgstr "E-Mail-Adressen in der Benutzerliste"
 msgid "Editors only. You can read this site without logging in."
 msgstr "Nur für die Redaktion. Lesen können Sie diese Website ohne Anmeldung."
 
-#: collective/weavershowcase/cases.py:23
+#: collective/weavershowcase/cases.py:21
 msgid "Either"
 msgstr "Beides möglich"
 
@@ -94,15 +94,15 @@ msgstr "Beides möglich"
 msgid "Example add-on: stock Plone changed with plone.weaver patches"
 msgstr "Beispiel-Add-on: Standard-Plone, geändert mit Patches von plone.weaver"
 
-#: collective/weavershowcase/cases.py:160
+#: collective/weavershowcase/cases.py:162
 msgid "Jump links in the add-ons control panel"
 msgstr "Sprungmarken in der Erweiterungsverwaltung"
 
-#: collective/weavershowcase/cases.py:137
+#: collective/weavershowcase/cases.py:139
 msgid "Jump links in the site setup"
 msgstr "Sprungmarken in der Website-Konfiguration"
 
-#: collective/weavershowcase/cases.py:24
+#: collective/weavershowcase/cases.py:22
 msgid "Keep the classic way"
 msgstr "Klassisch lassen"
 
@@ -114,19 +114,19 @@ msgstr "Zeilen, klassisch"
 msgid "Lines, patch"
 msgstr "Zeilen, Patch"
 
-#: collective/weavershowcase/cases.py:72
+#: collective/weavershowcase/cases.py:74
 msgid "Link back to the top"
 msgstr "Link zum Seitenanfang"
 
-#: collective/weavershowcase/cases.py:150
+#: collective/weavershowcase/cases.py:152
 msgid "Link from a control panel to its registry records"
 msgstr "Link von einem Konfigurationsbereich zu seinen Registry-Einträgen"
 
-#: collective/weavershowcase/cases.py:108
+#: collective/weavershowcase/cases.py:110
 msgid "Listing with cards"
 msgstr "Auflistung mit Karten"
 
-#: collective/weavershowcase/cases.py:19
+#: collective/weavershowcase/cases.py:17
 msgid "Macros and slots"
 msgstr "Makros und Slots"
 
@@ -136,31 +136,31 @@ msgstr "Makros und Slots"
 msgid "New"
 msgstr "Neu"
 
-#: collective/weavershowcase/cases.py:79
+#: collective/weavershowcase/cases.py:81
 msgid "New slot for a banner"
 msgstr "Neuer Slot für ein Banner"
 
-#: collective/weavershowcase/cases.py:165
+#: collective/weavershowcase/cases.py:167
 msgid "Note above the login form"
 msgstr "Hinweis über dem Anmeldeformular"
 
-#: collective/weavershowcase/cases.py:64
+#: collective/weavershowcase/cases.py:66
 msgid "Notice in the page header"
 msgstr "Hinweis im Seitenkopf"
 
-#: collective/weavershowcase/cases.py:132
+#: collective/weavershowcase/cases.py:134
 msgid "Number of children in the navigation portlet"
 msgstr "Anzahl der Unterseiten im Navigations-Portlet"
 
-#: collective/weavershowcase/cases.py:106
+#: collective/weavershowcase/cases.py:108
 msgid "Page number below a batch"
 msgstr "Seitenzahl unter geteilten Listen"
 
-#: collective/weavershowcase/cases.py:91
+#: collective/weavershowcase/cases.py:93
 msgid "Pages with the same tags"
 msgstr "Seiten mit denselben Schlagwörtern"
 
-#: collective/weavershowcase/cases.py:22
+#: collective/weavershowcase/cases.py:20
 msgid "Patch"
 msgstr "Patch"
 
@@ -168,11 +168,11 @@ msgstr "Patch"
 msgid "Patches of plone.weaver make these changes on this site."
 msgstr "Auf dieser Website machen Patches von plone.weaver diese Änderungen."
 
-#: collective/weavershowcase/cases.py:18
+#: collective/weavershowcase/cases.py:16
 msgid "Portlet renderer"
 msgstr "Portlet-Renderer"
 
-#: collective/weavershowcase/cases.py:88
+#: collective/weavershowcase/cases.py:90
 msgid "Reading time in the byline"
 msgstr "Lesezeit in der Autorenzeile"
 
@@ -181,7 +181,7 @@ msgstr "Lesezeit in der Autorenzeile"
 msgid "Search"
 msgstr "Suchen"
 
-#: collective/weavershowcase/cases.py:171
+#: collective/weavershowcase/cases.py:173
 msgid "Search form on the 404 page"
 msgstr "Suchformular auf der 404-Seite"
 
@@ -200,15 +200,19 @@ msgstr "Abschnitte"
 msgid "See all changes"
 msgstr "Alle Änderungen ansehen"
 
-#: collective/weavershowcase/cases.py:80
+#: collective/weavershowcase/cases.py:82
 msgid "Site name next to the logo"
 msgstr "Name der Website neben dem Logo"
+
+#: collective/weavershowcase/configure.zcml:39
+msgid "Stock Plone with some utility classes of Tailwind CSS next to Bootstrap"
+msgstr "Standard-Plone mit einigen Utility-Klassen von Tailwind CSS neben Bootstrap"
 
 #: collective/weavershowcase/configure.zcml:31
 msgid "Stock Plone with the CSS framework Bulma in place of Bootstrap"
 msgstr "Standard-Plone mit dem CSS-Framework Bulma anstelle von Bootstrap"
 
-#: collective/weavershowcase/cases.py:142
+#: collective/weavershowcase/cases.py:144
 msgid "Tab for the add-ons in every control panel"
 msgstr "Reiter für die Erweiterungen in jedem Konfigurationsbereich"
 
@@ -217,7 +221,7 @@ msgstr "Reiter für die Erweiterungen in jedem Konfigurationsbereich"
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: collective/weavershowcase/cases.py:15
+#: collective/weavershowcase/cases.py:13
 msgid "Template override (z3c.jbot)"
 msgstr "Template-Override (z3c.jbot)"
 
@@ -225,7 +229,7 @@ msgstr "Template-Override (z3c.jbot)"
 msgid "The same changes with viewlets and template overrides, in place of the patches"
 msgstr "Dieselben Änderungen mit Viewlets und Template-Overrides, anstelle der Patches"
 
-#: collective/weavershowcase/cases.py:164
+#: collective/weavershowcase/cases.py:166
 msgid "The word “required” in every form"
 msgstr "Das Wort „Pflichtfeld“ in jedem Formular"
 
@@ -239,19 +243,19 @@ msgstr "Diese Einstellungen in der Konfigurations-Registry"
 msgid "This site shows what an add-on can change in stock Plone."
 msgstr "Diese Website zeigt, was ein Add-on am Standard-Plone ändern kann."
 
-#: collective/weavershowcase/configure.zcml:39
+#: collective/weavershowcase/configure.zcml:47
 msgid "Uninstalls collective.weavershowcase"
 msgstr "Deinstalliert collective.weavershowcase"
 
-#: collective/weavershowcase/cases.py:20
+#: collective/weavershowcase/cases.py:18
 msgid "View of its own"
 msgstr "Eigener View"
 
-#: collective/weavershowcase/cases.py:17
+#: collective/weavershowcase/cases.py:15
 msgid "Viewlet with logic"
 msgstr "Viewlet mit Logik"
 
-#: collective/weavershowcase/cases.py:16
+#: collective/weavershowcase/cases.py:14
 msgid "Viewlet without logic"
 msgstr "Viewlet ohne Logik"
 
@@ -259,11 +263,11 @@ msgstr "Viewlet ohne Logik"
 msgid "Viewlets and template overrides make these changes on this site."
 msgstr "Auf dieser Website machen Viewlets und Template-Overrides diese Änderungen."
 
-#: collective/weavershowcase/cases.py:89
+#: collective/weavershowcase/cases.py:91
 msgid "Visible heading above the tags"
 msgstr "Sichtbare Überschrift über den Schlagwörtern"
 
-#: collective/weavershowcase/cases.py:81
+#: collective/weavershowcase/cases.py:83
 msgid "Visible link to the advanced search"
 msgstr "Sichtbarer Link zur erweiterten Suche"
 
@@ -275,11 +279,15 @@ msgstr "Weaver Showcase"
 msgid "Weaver Showcase (Bulma)"
 msgstr "Weaver Showcase (Bulma)"
 
+#: collective/weavershowcase/configure.zcml:39
+msgid "Weaver Showcase (Tailwind)"
+msgstr "Weaver Showcase (Tailwind)"
+
 #: collective/weavershowcase/configure.zcml:23
 msgid "Weaver Showcase (classic twin)"
 msgstr "Weaver Showcase (klassischer Zwilling)"
 
-#: collective/weavershowcase/configure.zcml:39
+#: collective/weavershowcase/configure.zcml:47
 msgid "Weaver Showcase (uninstall)"
 msgstr "Weaver Showcase (Deinstallation)"
 

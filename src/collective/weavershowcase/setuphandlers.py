@@ -12,5 +12,6 @@ class HiddenProfiles:
         return [
             "collective.weavershowcase:bulma",
             "collective.weavershowcase:classic",
+            "collective.weavershowcase:tailwind",
             "collective.weavershowcase:uninstall",
         ]

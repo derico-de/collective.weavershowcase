@@ -5,7 +5,8 @@ gives the same templates the classes of [Bulma](https://bulma.io) 1.0.4. It is
 also the example for many small patches: 39 of them, with 98 changes.
 
 It uses nothing but `<plone:weave>`, as the README of `plone.weaver` describes
-it. The statements marked "tested" have a test in `tests/test_bulma.py`.
+it. The statements marked "tested" have a test in `tests/test_bulma.py` or
+`tests/test_tailwind.py`.
 
 ## The files
 
@@ -96,3 +97,39 @@ the selectors of Bootstrap and the look you want. Then no patch is needed.
 
 The Bulma example has a profile, `collective.weavershowcase:bulma`. It is hidden
 in the Add-ons control panel. `invoke demo` creates a site `Bulma` with it.
+
+## Tailwind CSS next to Bootstrap
+
+To use a few classes of [Tailwind CSS](https://tailwindcss.com), you don't have
+to replace the theme. This example keeps Barceloneta and adds classes with three
+patches: a title that grows with the screen, listing entries with a shadow on
+hover, and round tags. The files are in
+[`tailwind/`](../src/collective/weavershowcase/tailwind).
+
+```xml
+<template id="weavershowcase.tailwind.title" inherit="Products.CMFPlone:browser/templates/title.pt"
+          layer="collective.weavershowcase.interfaces.ITailwindLayer">
+  <xpath expr="//h1" position="attributes">
+    <attribute name="class" add="tw:text-4xl tw:md:text-6xl tw:font-black tw:tracking-tight" />
+  </xpath>
+</template>
+```
+
+Tailwind looks for class names in the weave file and writes a stylesheet with
+just those. After a change to the classes, run `uv run invoke tailwind`. A test
+fails if you forget it.
+
+[`tailwind.css`](../src/collective/weavershowcase/tailwind/tailwind.css) makes
+both frameworks work on one page:
+
+| Setting | Why |
+|---|---|
+| `prefix(tw)` | Both have classes such as `border` and `rounded`, with different rules |
+| No `preflight.css` | It resets headings, lists and links, which Barceloneta styles |
+| No `layer(…)` | Rules in a layer lose to Bootstrap, which has none |
+| `source(none)` and `@source` | Otherwise Tailwind also reads the patches for Bulma, and this page |
+
+The stylesheet has to load after the theme, because the last rule wins (tested).
+
+The profile is `collective.weavershowcase:tailwind`, and `invoke demo` creates a
+site `Tailwind` with it.
