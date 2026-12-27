@@ -5,6 +5,7 @@
 - Change stock Plone with 26 patches of plone.weaver, and the same way with
   viewlets, portlet renderers and template overrides.
 - Compare both at `@@weaver-showcase` and in `docs/mechanisms.md`.
+- Show CSS selectors alongside XPath in the form patches.
 - Add `invoke demo` and `invoke benchmark`. The demo needs an existing Manager,
   `admin` by default, and creates no user.
 - Add a German translation.
