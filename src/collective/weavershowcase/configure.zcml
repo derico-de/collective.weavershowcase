@@ -31,6 +31,14 @@
       />
 
   <genericsetup:registerProfile
+      name="tailwind"
+      title="Weaver Showcase (Tailwind)"
+      description="Stock Plone with some utility classes of Tailwind CSS next to Bootstrap"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/tailwind"
+      />
+
+  <genericsetup:registerProfile
       name="uninstall"
       title="Weaver Showcase (uninstall)"
       description="Uninstalls collective.weavershowcase"
@@ -48,6 +56,7 @@
   <include package=".woven" />
   <include package=".classic" />
   <include package=".bulma" />
+  <include package=".tailwind" />
   <include package=".upgrades" />
 
 </configure>

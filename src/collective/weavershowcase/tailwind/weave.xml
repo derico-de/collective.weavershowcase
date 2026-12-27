@@ -1,0 +1,28 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:metal="http://xml.zope.org/namespaces/metal"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <!-- Run "invoke tailwind" after a change, because the stylesheet has only the classes of this file. -->
+
+  <template id="weavershowcase.tailwind.title" inherit="Products.CMFPlone:browser/templates/title.pt"
+            layer="collective.weavershowcase.interfaces.ITailwindLayer">
+    <xpath expr="//h1" position="attributes">
+      <attribute name="class" add="tw:text-4xl tw:md:text-6xl tw:font-black tw:tracking-tight" />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.tailwind.listing" inherit="plone.app.contenttypes:listing"
+            layer="collective.weavershowcase.interfaces.ITailwindLayer">
+    <xpath expr="//metal:block[@metal:define-slot='entry']/article" position="attributes">
+      <attribute name="class" add="tw:mx-0 tw:rounded-xl tw:border tw:border-slate-200 tw:p-4 tw:transition-shadow tw:hover:shadow-lg" />
+    </xpath>
+  </template>
+
+  <template id="weavershowcase.tailwind.tags" inherit="plone.app.layout:viewlets/keywords.pt"
+            layer="collective.weavershowcase.interfaces.ITailwindLayer">
+    <xpath expr="//a" position="attributes">
+      <attribute name="class" add="tw:rounded-full tw:border-emerald-700 tw:text-emerald-800 tw:hover:bg-emerald-700 tw:hover:text-white" />
+    </xpath>
+  </template>
+
+</templates>

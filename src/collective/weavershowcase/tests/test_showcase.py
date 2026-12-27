@@ -14,6 +14,7 @@ from collective.weavershowcase.cases import WEAVE_SOURCE
 from collective.weavershowcase.interfaces import IBulmaPatchesLayer
 from collective.weavershowcase.interfaces import IClassicLayer
 from collective.weavershowcase.interfaces import ICollectiveWeavershowcaseLayer
+from collective.weavershowcase.interfaces import ITailwindLayer
 from collective.weavershowcase.views.showcase_helpers import ShowcaseHelpers
 
 
@@ -53,19 +54,25 @@ class TestOverview:
         ("woven", ICollectiveWeavershowcaseLayer),
         ("classic", IClassicLayer),
         ("bulma", IBulmaPatchesLayer),
+        ("tailwind", ITailwindLayer),
         ("stock", None),
     ],
 )
 def test_profiles_leave_one_layer(install, variant, layer):
-    for profile in ("woven", "classic", "bulma", "woven", "bulma", "classic", variant):
-        install(profile)
-    ours = {ICollectiveWeavershowcaseLayer, IClassicLayer, IBulmaPatchesLayer}
-    assert ours & set(registered_layers()) == ({layer} if layer else set())
+    ours = {ICollectiveWeavershowcaseLayer, IClassicLayer, IBulmaPatchesLayer, ITailwindLayer}
+    for previous in ("woven", "classic", "bulma", "tailwind"):
+        install(previous)
+        install(variant)
+        assert ours & set(registered_layers()) == ({layer} if layer else set())
 
 
 @pytest.mark.parametrize(
     ("version", "variant", "layer"),
-    [("1000", "classic", IClassicLayer), ("1001", "bulma", IBulmaPatchesLayer)],
+    [
+        ("1000", "classic", IClassicLayer),
+        ("1001", "bulma", IBulmaPatchesLayer),
+        ("1002", "tailwind", ITailwindLayer),
+    ],
 )
 def test_upgrade_removes_the_layer(portal, install, version, variant, layer):
     install(variant)

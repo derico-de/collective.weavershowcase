@@ -17,3 +17,7 @@ class IClassicLayer(IShowcaseLayer):
 
 class IBulmaPatchesLayer(IDefaultBrowserLayer):
     """Sites with the CSS framework Bulma, where patches add its classes."""
+
+
+class ITailwindLayer(IDefaultBrowserLayer):
+    """Sites where patches add utility classes of Tailwind CSS next to Bootstrap."""

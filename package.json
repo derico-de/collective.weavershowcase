@@ -1,0 +1,11 @@
+{
+  "name": "collective.weavershowcase",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss --input src/collective/weavershowcase/tailwind/tailwind.css --output src/collective/weavershowcase/tailwind/static/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

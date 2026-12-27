@@ -35,6 +35,7 @@ def install(portal):
             "woven": "default",
             "classic": "classic",
             "bulma": "bulma",
+            "tailwind": "tailwind",
             "stock": "uninstall",
         }
         portal.portal_setup.runAllImportStepsFromProfile(

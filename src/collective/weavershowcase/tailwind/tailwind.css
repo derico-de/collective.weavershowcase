@@ -1,0 +1,4 @@
+/* Without the reset of Tailwind, which would undo Barceloneta, and without layers, which would lose to it. */
+@import "tailwindcss/theme.css" prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw) source(none);
+@source "./weave.xml";

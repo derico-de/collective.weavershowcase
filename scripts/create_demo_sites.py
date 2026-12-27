@@ -1,4 +1,4 @@
-"""Create the sites Stock, Woven, Classic and Bulma. Run with ``invoke demo``."""
+"""Create the sites Stock, Woven, Classic, Bulma and Tailwind. Run with ``invoke demo``."""
 
 import transaction
 from AccessControl.SecurityManagement import newSecurityManager
@@ -12,7 +12,13 @@ from collective.weavershowcase.demo import create_demo_content
 
 # Change this where the Manager of the Zope root has another name.
 MANAGER = "admin"
-PROFILES = {"Stock": "", "Woven": "default", "Classic": "classic", "Bulma": "bulma"}
+PROFILES = {
+    "Stock": "",
+    "Woven": "default",
+    "Classic": "classic",
+    "Bulma": "bulma",
+    "Tailwind": "tailwind",
+}
 
 app = makerequest(app)  # noqa: F821
 manager = app.acl_users.getUserById(MANAGER)

@@ -22,7 +22,9 @@ mechanism, and to measure what patches cost. It is not meant for a real site.
   [docs/mechanisms.md](docs/mechanisms.md).
 - **Many small patches that stay fast.** Stock Plone with the classes of Bulma in
   place of Bootstrap: [docs/css-frameworks.md](docs/css-frameworks.md).
-- **A benchmark** of all variants, and of 1000 more patches:
+- **Tailwind CSS next to Bootstrap**, in three patches that keep the theme:
+  [docs/css-frameworks.md](docs/css-frameworks.md#tailwind-css-next-to-bootstrap).
+- **A benchmark** of all variants but Tailwind, and of 1000 more patches:
   [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 ## Requirements
@@ -43,7 +45,7 @@ uv run invoke start
 
 Skip `addzopeuser` if the instance already has a user `admin`.
 
-`invoke demo` creates four sites with the same content:
+`invoke demo` creates five sites with the same content:
 
 | Site | Changes |
 |---|---|
@@ -51,14 +53,16 @@ Skip `addzopeuser` if the instance already has a user `admin`.
 | <http://localhost:8080/Woven> | with patches |
 | <http://localhost:8080/Classic> | with viewlets and template overrides |
 | <http://localhost:8080/Bulma> | with the CSS framework Bulma |
+| <http://localhost:8080/Tailwind> | with some classes of Tailwind CSS |
 
 The script creates the sites as the user `admin` and stops if there is none. If
 your Manager has another name, change `MANAGER` in
 [`scripts/create_demo_sites.py`](scripts/create_demo_sites.py).
 
 On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
-The other two variants are hidden there. Their profiles are
-`collective.weavershowcase:classic` and `collective.weavershowcase:bulma`.
+The other variants are hidden there. Their profiles are
+`collective.weavershowcase:classic`, `collective.weavershowcase:bulma` and
+`collective.weavershowcase:tailwind`.
 
 ## Selecting elements with CSS or XPath
 
@@ -97,6 +101,7 @@ file and its texts are not translated.
 uv run invoke test        # all tests
 uv run invoke lint        # ruff
 uv run invoke benchmark   # about two minutes, updates benchmarks/RESULTS.md
+uv run invoke tailwind    # builds the stylesheet of the Tailwind example, needs pnpm
 ```
 
 The benchmark starts a process for each variant. It measures from outside: the

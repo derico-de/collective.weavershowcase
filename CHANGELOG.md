@@ -3,7 +3,7 @@
 ## 1.0.0a2 (unreleased)
 
 
-- Nothing changed yet.
+- Add a small example with Tailwind CSS next to Bootstrap.
 
 
 ## 1.0.0a1 (2026-12-27)

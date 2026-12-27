@@ -1,0 +1,1 @@
+<link rel="stylesheet" href="${context/@@plone_portal_state/portal_url}/++resource++collective.weavershowcase.tailwind/tailwind.min.css" />
