@@ -1,4 +1,5 @@
-<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+<templates xmlns:css="http://namespaces.plone.org/diazo/css"
+           xmlns:i18n="http://xml.zope.org/namespaces/i18n"
            xmlns:metal="http://xml.zope.org/namespaces/metal"
            xmlns:tal="http://xml.zope.org/namespaces/tal">
 
@@ -13,7 +14,7 @@
 
   <template id="weavershowcase.login" inherit="Products.CMFPlone:browser/login/templates/login.pt"
             layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
-    <xpath expr="//div[@id='login-form']" position="before">
+    <xpath css:expr="#login-form" position="before">
       <p id="showcase-login" class="text-muted" i18n:domain="collective.weavershowcase"
          i18n:translate="">Editors only. You can read this site without logging in.</p>
     </xpath>
@@ -21,7 +22,7 @@
 
   <template id="weavershowcase.search" inherit="Products.CMFPlone:browser/templates/search.pt"
             layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
-    <xpath expr="//div[hasclass('result-title')]/a" position="after">
+    <xpath css:expr="div.result-title > a" position="after">
       <span class="showcase-type badge bg-light text-dark" tal:content="item/Type" i18n:translate="">Page</span>
     </xpath>
   </template>

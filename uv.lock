@@ -3535,6 +3535,7 @@ version = "1.0.0a1"
 source = { editable = "../plone.weaver" }
 dependencies = [
     { name = "chameleon" },
+    { name = "cssselect" },
     { name = "lxml" },
     { name = "paste" },
     { name = "plone-app-caching" },
@@ -3546,6 +3547,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "chameleon" },
+    { name = "cssselect" },
     { name = "lxml" },
     { name = "paste" },
     { name = "plone-app-caching" },

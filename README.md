@@ -60,24 +60,36 @@ On a site of your own, activate "Weaver Showcase" in the Add-ons control panel.
 The other two variants are hidden there. Their profiles are
 `collective.weavershowcase:classic` and `collective.weavershowcase:bulma`.
 
-## A patch
+## Selecting elements with CSS or XPath
 
-This adds the content type to each search result:
+In [`woven/forms.xml`](src/collective/weavershowcase/woven/forms.xml), the login
+and search patches use CSS. The required-field and 404 patches use XPath.
+
+This patch adds the content type after the link in each search result:
 
 ```xml
 <template id="weavershowcase.search" inherit="Products.CMFPlone:browser/templates/search.pt"
           layer="collective.weavershowcase.interfaces.ICollectiveWeavershowcaseLayer">
-  <xpath expr="//div[hasclass('result-title')]/a" position="after">
+  <xpath css:expr="div.result-title > a" position="after">
     <span class="showcase-type badge bg-light text-dark" tal:content="item/Type" i18n:translate="">Page</span>
   </xpath>
 </template>
 ```
 
-The classic twin needs a copy of `search.pt` with 332 lines.
+To select the same link with XPath, replace just the opening `<xpath>` tag:
 
-Declare the `i18n`, `metal` and `tal` namespaces on `<templates>`, and write
-characters such as `—` in place of `&mdash;`. plone.weaver does not need this,
-but `i18ndude` skips the file otherwise and its texts are not translated.
+```xml
+<xpath expr="//div[hasclass('result-title')]/a" position="after">
+```
+
+Both selectors match one link in the template source. Plone repeats that link
+and the badge for each result. The classic twin needs a copy of `search.pt`
+with 332 lines.
+
+For `i18ndude`, declare the namespaces you use on `<templates>`, including
+`xmlns:css="http://namespaces.plone.org/diazo/css"` for CSS selectors. Write
+characters such as `—` in place of `&mdash;`. Otherwise `i18ndude` skips the
+file and its texts are not translated.
 
 ## Development
 
