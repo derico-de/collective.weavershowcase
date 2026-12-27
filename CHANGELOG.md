@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a1 (unreleased)
+## 1.0.0a1 (2026-12-27)
 
 - Change stock Plone with 26 patches of plone.weaver, and the same way with
   viewlets, portlet renderers and template overrides.
