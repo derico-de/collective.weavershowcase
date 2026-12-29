@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a2 (unreleased)
+## 1.0.0a2 (2026-12-29)
 
 
 - Add a small example with Tailwind CSS next to Bootstrap.

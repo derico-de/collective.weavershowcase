@@ -1,6 +1,6 @@
 [project]
 name = "collective.weavershowcase"
-version = "1.0.0a2.dev0"
+version = "1.0.0a2"
 description = "Example add-on: stock Plone changed with plone.weaver patches, next to the same changes with viewlets and template overrides"
 readme = "README.md"
 requires-python = ">=3.11"
