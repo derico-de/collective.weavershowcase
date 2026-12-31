@@ -513,7 +513,7 @@ wheels = [
 
 [[package]]
 name = "collective-weavershowcase"
-version = "1.0.0a1"
+version = "1.0.0a3.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "paste" },
@@ -3531,7 +3531,7 @@ wheels = [
 
 [[package]]
 name = "plone-weaver"
-version = "1.0.0a1"
+version = "1.0.0a4.dev0"
 source = { editable = "../plone.weaver" }
 dependencies = [
     { name = "chameleon" },
